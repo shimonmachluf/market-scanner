@@ -43,6 +43,10 @@
 <b>Institutional Flow:</b> <a target="_blank" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=13F">SEC 13F</a> · <a target="_blank" href="https://fintel.io/">Fintel</a><br>
 <b>AI Early Signals:</b> ציון 70+ באתר = אות מוקדם · <a target="_blank" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4">Insider Form 4</a><br>
 <b>Financials:</b> <a target="_blank" href="https://finance.yahoo.com/">Yahoo Finance</a> · <a target="_blank" href="https://www.google.com/finance/">Google Finance</a>
+</div></div><div class="card" style="margin-top:10px"><div class="sym">AI Stock Intelligence</div><div class="small">
+חיפוש מניה למעלה פותח גרף חי. מקורות אמת: SEC EDGAR, Yahoo Finance, Alpha Vantage, Twelve Data, Finnhub.<br>
+<a target="_blank" href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> · <a target="_blank" href="https://finance.yahoo.com/">Yahoo</a> · <a target="_blank" href="https://www.google.com/finance/">Google Finance</a> · <a target="_blank" href="https://www.nasdaq.com/market-activity/stocks">Nasdaq</a>
+<br>דוחות, מוסדיים, אינסיידרים, M&A, אנליסטים, חדשות, מתחרים, תחזית — בקישורי המקור, עם תאריך ומקור. לא ממציאים נתונים.
 </div></div><div class="tradingview-widget-container"><script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NYSE:NRG","title":"NRG"},{"proName":"BITSTAMP:BTCUSD","title":"BTC"}],"colorTheme":"dark","locale":"he"}</script></div><script>
 const ASSETS=[
 ["NRG","מגמות 🕵️"],["GEV","מגמות 🕵️"],["ETN","מגמות 🕵️"],["POWL","מגמות 🕵️"],["VRT","מגמות 🕵️"],["MOD","מגמות 🕵️"],["NVT","מגמות 🕵️"],["LITE","מגמות 🕵️"],["COHR","מגמות 🕵️"],["CIEN","מגמות 🕵️"],["AVAV","מגמות 🕵️"],["KTOS","מגמות 🕵️"],["ONDS","מגמות 🕵️"],["LLY","מגמות 🕵️"],["NVO","מגמות 🕵️"],["SPY","מדדים"],["QQQ","מדדים"],["DIA","מדדים"],["^VIX","מדדים"],
@@ -134,7 +138,7 @@ function fvg(a){let c=a.closes;if(c.length<3)return '-';let l=c[c.length-3],m=c[
   <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)} · FVG ${x.closes.at(-1)>x.closes.at(-3)?'Bullish':'Bearish'} ${new Date(x.time>1e12?x.time:x.time*1000).toLocaleString('he-IL')}<br>
   EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
   בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x</div>
-  <b>סריקת 10 אינדיקטורים:</b> ${x.why.join(" · ")||"אין מגמה חזקה"}<br><b>תוצאה סופית:</b> ציון ${x.score}/100 ${x.score>=70?"מגמת עלייה חזקה 🔥":x.score>=50?"מגמה בינונית":"אין מגמה"}<br>
+  <b>סריקת 10 אינדיקטורים:</b> ${x.why.join(" · ")||"אין מגמה חזקה"}<br><b>Stock Intelligence Score:</b> ציון ${x.score}/100 ${x.score>=70?"מגמת עלייה חזקה 🔥":x.score>=50?"מגמה בינונית":"אין מגמה"}<br>
   <div class="trade"><span style="color:#4ade80">🟢 קנייה</span> ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br><span style="color:#facc15">🎯 יעד1</span> ${fmt(x.t1)} · <span style="color:#fb923c">יעד2</span> ${fmt(x.t2)}<br><span style="color:#f87171">🛑 Stop Loss</span> ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%<br>⚖️ יחס סיכון/סיכוי 1:${((x.t1-x.p)/(x.p-x.stop)).toFixed(2)}</div>
   <a target="_blank" href="https://www.tradingview.com/symbols/${x.sym.replace('-USD','USD').replace('=X','').replace('=F','')}">TradingView</a> ·
   <a target="_blank" href="https://finance.yahoo.com/quote/${x.sym}">Yahoo</a> ·
