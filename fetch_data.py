@@ -8,7 +8,7 @@ for sym in ASSETS:
         j=json.load(urllib.request.urlopen(req,timeout=20))
         r=j["chart"]["result"][0]; q=r["indicators"]["quote"][0]; m=r["meta"]
         idx=[i for i,v in enumerate(q["close"]) if v is not None]
-        out[sym]={"price":m.get("regularMarketPrice"),"prev":m.get("chartPreviousClose") or m.get("previousClose"),"time":(m.get("regularMarketTime") or 0)*1000,"cur":m.get("currency",""),
+        out[sym]={"price":m.get("regularMarketPrice"),"prev":([q["close"][i] for i in idx][-2] if len(idx)>1 else m.get("previousClose")),"time":(m.get("regularMarketTime") or 0)*1000,"cur":m.get("currency",""),
         "c":[q["close"][i] for i in idx],"h":[q["high"][i] for i in idx],"l":[q["low"][i] for i in idx],"v":[q["volume"][i] for i in idx]}
     except Exception as e:
         print(sym,e)
