@@ -165,5 +165,5 @@ setInterval(()=>{if(!document.hidden)scan();},300000);
 <script>
 function tvSymbol(sym){return sym.replace('-USD','USD').replace('=X','').replace('=F','').replace('^','').replace('.TA','');}
 function openTV(sym){document.getElementById('tvmodal').style.display='block';document.getElementById('tvchart').innerHTML='';
- new TradingView.widget({container_id:'tvchart',symbol:tvSymbol(sym),interval:'D',theme:'dark',style:'1',locale:'he',autosize:true,studies:['RSI@tv-basicstudies','MACD@tv-basicstudies']});}
+ new TradingView.widget({container_id:'tvchart',symbol:tvSymbol(sym),interval:'D',theme:'dark',style:'1',locale:'he',autosize:true,studies:['RSI@tv-basicstudies','MACD@tv-basicstudies','BB@tv-basicstudies','Stochastic@tv-basicstudies','ATR@tv-basicstudies','OBV@tv-basicstudies','ADX@tv-basicstudies','VWAP@tv-basicstudies','MAExp@tv-basicstudies','MASimple@tv-basicstudies']});}
 </script></body></html>
