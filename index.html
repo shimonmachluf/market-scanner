@@ -82,7 +82,11 @@ function analyze(sym,cat,d,x){
   buy:[p-a*0.5,p],t1:p+a*1.5,t2:p+a*2.5,stop:p-a*1.2,risk:((a*1.2)/p*100)};}
 async function scan(){
  $("status").textContent="סורק…";
- await Promise.allSettled(ASSETS.map(async([sym,cat])=>{
+ let loaded=false;
+ try{let r=await fetch("data.json?t="+Date.now());let j=await r.json();
+  for(const[sym,cat]of ASSETS){let d=j.data[sym];if(d){data[sym]=analyze(sym,cat,d,null);loaded=true;}}
+ }catch(e){}
+ if(!loaded)await Promise.allSettled(ASSETS.map(async([sym,cat])=>{
   try{let d=await fetchYahoo(sym);let x=await cross(sym,d.price);data[sym]=analyze(sym,cat,d,x);}catch(e){}}));
  $("status").textContent="עודכן "+new Date().toLocaleTimeString("he-IL")+" · מחירים חיים כל 10 שניות";
  render();alerts();}
@@ -130,6 +134,6 @@ $("scan").onclick=scan;
 $("beepBtn").onclick=()=>{beepOn=true;beep();Notification&&Notification.requestPermission();$("status").textContent="צפצוף ורטט פעילים כשהאתר פתוח";};
 $("testBtn").onclick=()=>{beepOn=true;beep();};
 $("addBtn").onclick=()=>{let s=$("addSym").value.trim().toUpperCase();if(s){ASSETS.push([s,"מניות"]);scan();}};
-scan();setInterval(()=>{if(!document.hidden)livePrices();},10000);
+scan();setInterval(()=>{if(!document.hidden)scan();},60000);
 setInterval(()=>{if(!document.hidden)scan();},300000);
 </script></body></html>
