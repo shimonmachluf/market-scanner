@@ -126,7 +126,7 @@ function fvg(a){let c=a.closes;if(c.length<3)return '-';let l=c[c.length-3],m=c[
   <button onclick="openTV('${x.sym}')">📊 גרף TradingView</button><canvas width="260" height="60" data-spark="${x.sym}" style="width:100%;height:60px"></canvas><div class="small">ציון <span class="score">${x.score}/100</span> ${x.hot?'🔥 התראה חמה':''}<br>
   מקור: Yahoo Finance · ${new Date(x.time).toLocaleString("he-IL")}<br>
   אימות צולב: ${x.x?x.x.name+" "+fmt(x.x.price)+" · פער "+diff:"אין מקור שני חינמי"}<br>
-  <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)}<br>
+  <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)} · FVG ${x.closes.at(-1)>x.closes.at(-3)?'Bullish':'Bearish'}<br>
   EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
   בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x</div>
   ${x.why.join(" · ")}<br>
