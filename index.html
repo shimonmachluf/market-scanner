@@ -38,7 +38,7 @@
 <a target="_blank" href="https://finnhub.io/">Finnhub API</a> ·
 <a target="_blank" href="https://www.binance.com/en/binance-api">Binance API</a> ·
 <a target="_blank" href="https://docs.cloud.coinbase.com/">Coinbase API</a>
-<br>האתר כבר עובד עם Yahoo Finance בלי מפתח. API עם מפתח = הרשמה חינם באתר שלהם.</div></div><script>
+<br>האתר כבר עובד עם Yahoo Finance בלי מפתח. API עם מפתח = הרשמה חינם באתר שלהם.</div></div><div class="tradingview-widget-container"><script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NYSE:NRG","title":"NRG"},{"proName":"BITSTAMP:BTCUSD","title":"BTC"}],"colorTheme":"dark","locale":"he"}</script></div><script>
 const ASSETS=[
 ["NRG","מגמות 🕵️"],["GEV","מגמות 🕵️"],["ETN","מגמות 🕵️"],["POWL","מגמות 🕵️"],["VRT","מגמות 🕵️"],["MOD","מגמות 🕵️"],["NVT","מגמות 🕵️"],["LITE","מגמות 🕵️"],["COHR","מגמות 🕵️"],["CIEN","מגמות 🕵️"],["AVAV","מגמות 🕵️"],["KTOS","מגמות 🕵️"],["ONDS","מגמות 🕵️"],["LLY","מגמות 🕵️"],["NVO","מגמות 🕵️"],["SPY","מדדים"],["QQQ","מדדים"],["DIA","מדדים"],["^VIX","מדדים"],
 ["NVDA","מניות"],["AAPL","מניות"],["MSFT","מניות"],["TSLA","מניות"],["AMZN","מניות"],["META","מניות"],["AMD","מניות"],["ASML","מניות"],
@@ -160,7 +160,7 @@ scan();setInterval(()=>{if(!document.hidden)scan();},60000);
 setInterval(()=>{if(!document.hidden)scan();},300000);
 </script><div id="tvmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:10px">
 <button onclick="document.getElementById('tvmodal').style.display='none'">סגור ✕</button>
-<div id="tvchart" style="height:85vh"></div></div>
+<div>FVG: חפש פער בין נרות בגרף</div><div id="tvchart" style="height:85vh"></div></div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 function tvSymbol(sym){return sym.replace('-USD','USD').replace('=X','').replace('=F','').replace('^','').replace('.TA','');}
