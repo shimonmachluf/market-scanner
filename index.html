@@ -111,7 +111,7 @@ function render(){
   EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
   בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x</div>
   ${x.why.join(" · ")}<br>
-  <div class="trade">🟢 קנייה ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br>🎯 יעד1 ${fmt(x.t1)} · יעד2 ${fmt(x.t2)}<br>🛑 Stop Loss ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%</div>
+  <div class="trade">🟢 קנייה ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br>🎯 יעד1 ${fmt(x.t1)} · יעד2 ${fmt(x.t2)}<br>🛑 Stop Loss ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%<br>⚖️ יחס סיכון/סיכוי 1:${((x.t1-x.p)/(x.p-x.stop)).toFixed(2)}</div>
   <a target="_blank" href="https://www.tradingview.com/symbols/${x.sym.replace('-USD','USD').replace('=X','').replace('=F','')}">TradingView</a> ·
   <a target="_blank" href="https://finance.yahoo.com/quote/${x.sym}">Yahoo</a> ·
   <a target="_blank" href="https://www.marketwatch.com/investing/stock/${x.sym.toLowerCase()}">MarketWatch</a> ·
