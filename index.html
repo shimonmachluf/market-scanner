@@ -1,0 +1,121 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סורק שווקים</title>
+<style>body{font-family:system-ui,Arial;background:#0b1220;color:#eef2ff;margin:0;padding:14px}h1{font-size:24px;margin:4px 0}.sub{color:#aab6d3;font-size:13px;line-height:1.5}button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;margin:6px 0 6px 6px;cursor:pointer}.tabs button{background:#1e293b}.tabs button.on{background:#2563eb}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:10px}.card{background:#111c33;border:1px solid #24365e;border-radius:14px;padding:12px}.hot{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b}.sym{font-weight:800;font-size:18px}.price{font-size:20px;font-weight:700}.up{color:#22c55e}.dn{color:#ef4444}.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#14532d;font-size:12px}.badge.delay{background:#713f12}.badge.closed{background:#7f1d1d}.small{font-size:12.5px;color:#b8c4e0;line-height:1.55}.score{font-weight:800;color:#fbbf24}a{color:#93c5fd}#banner{display:none;background:#7c2d12;padding:12px;border-radius:12px;margin:10px 0;font-weight:700}input{padding:9px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#fff}</style></head><body>
+<h1>📈 סורק שווקים — שידור חי</h1>
+<div class="sub">מחירים מתעדכנים ברציפות כל 10 שניות כשהאתר פתוח, סריקת אינדיקטורים כל 5 דקות. מקור נתונים עיקרי: Yahoo Finance, עם אימות צולב ממקור שני היכן שאפשר (Coinbase לקריפטו, Stooq למניות, Frankfurter למט״ח). קישורי אימות בלבד — אין חיבור חי ישיר אליהם ואין להם API חינמי: TradingView, MarketWatch, Reuters, Bloomberg, OTC Markets, בורסת תל אביב. ת״א מעוכב כ־15 דקות ומסומן. התראות בלבד, לא ייעוץ, לא מבטיח זינוק. כשהאתר סגור אין צפצוף — צפצוף/רטט רק כשהאתר פתוח.</div>
+<div id="banner"></div>
+<button id="scan">סרוק עכשיו</button><button id="beepBtn">הפעל צפצוף ורטט</button><button id="testBtn">בדיקת צפצוף</button>
+<span class="small" id="status">טוען…</span><br>
+<input id="addSym" placeholder="הוסף סימול, למשל NVDA"><button id="addBtn">הוסף</button>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<script>
+const ASSETS=[
+["SPY","מדדים"],["QQQ","מדדים"],["DIA","מדדים"],["^VIX","מדדים"],
+["NVDA","מניות"],["AAPL","מניות"],["MSFT","מניות"],["TSLA","מניות"],["AMZN","מניות"],["META","מניות"],["AMD","מניות"],["ASML","מניות"],
+["FNMA","OTC"],["BYDDY","OTC"],["BBBXF","OTC"],["SHERF","OTC"],
+["CLNV","OTC זולות"],["DPLS","OTC זולות"],["CYDY","OTC זולות"],["NWBO","OTC זולות"],["AAWH","OTC זולות"],["ENZC","OTC זולות"],
+["BTC-USD","קריפטו"],["ETH-USD","קריפטו"],["SOL-USD","קריפטו"],["XRP-USD","קריפטו"],
+["GC=F","סחורות"],["SI=F","סחורות"],["CL=F","סחורות"],["NG=F","סחורות"],
+["TLT","אג״ח"],["IEF","אג״ח"],["HYG","אג״ח"],["^TNX","אג״ח"],
+["EURUSD=X","מט״ח"],["USDJPY=X","מט״ח"],["GBPUSD=X","מט״ח"],["USDILS=X","מט״ח"],
+["LUMI.TA","ת״א"],["POLI.TA","ת״א"],["TEVA.TA","ת״א"],["ESLT.TA","ת״א"]];
+let tab="הכול",data={},beepOn=false,seen=new Set(JSON.parse(localStorage.getItem("seen")||"[]"));
+const $=id=>document.getElementById(id);
+const tabs=["הכול","התראות חמות 🔥",...new Set(ASSETS.map(a=>a[1]))];
+$("tabs").innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}</button>`).join("");
+$("tabs").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));render();}};
+const ema=(a,n)=>{let k=2/(n+1),e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e;};
+const sma=(a,n)=>a.slice(-n).reduce((x,y)=>x+y,0)/Math.min(n,a.length);
+function rsi(c,n=14){let g=0,l=0;for(let i=c.length-n;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l-=d;}return l==0?100:100-100/(1+g/l);}
+function stoch(h,l,c,n=14){let hh=Math.max(...h.slice(-n)),ll=Math.min(...l.slice(-n));return hh==ll?50:(c.at(-1)-ll)/(hh-ll)*100;}
+function atr(h,l,c,n=14){let s=0;for(let i=c.length-n;i<c.length;i++)s+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));return s/n;}
+function adx(h,l,c,n=14){let tr=0,p=0,m=0;for(let i=c.length-n;i<c.length;i++){tr+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));let up=h[i]-h[i-1],dn=l[i-1]-l[i];if(up>dn&&up>0)p+=up;if(dn>up&&dn>0)m+=dn;}let pdi=100*p/tr,mdi=100*m/tr;return (pdi+mdi)==0?0:100*Math.abs(pdi-mdi)/(pdi+mdi);}
+async function fetchYahoo(sym){
+ const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=6mo&interval=1d&includePrePost=true`;
+ let r;try{r=await fetch(url);}catch(e){r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url));}
+ const j=await r.json(),res=j.chart.result[0],q=res.indicators.quote[0],m=res.meta;
+ const idx=q.close.map((v,i)=>v==null?null:i).filter(v=>v!=null);
+ const pick=a=>idx.map(i=>a[i]);
+ return{price:m.regularMarketPrice,prev:m.chartPreviousClose||m.previousClose,time:m.regularMarketTime*1000,
+  c:pick(q.close),h:pick(q.high),l:pick(q.low),v:pick(q.volume),cur:m.currency||""};}
+async function cross(sym,price){
+ try{
+  if(sym.endsWith("-USD")){let r=await fetch(`https://api.coinbase.com/v2/prices/${sym.replace("-USD","-USD")}/spot`);let j=await r.json();return{name:"Coinbase",price:+j.data.amount};}
+  if(/^[A-Z]{1,5}$/.test(sym)){let r=await fetch(`https://stooq.com/q/l/?s=${sym.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`);let t=await r.text();let p=+t.trim().split("\n")[1].split(",")[6];if(p>0)return{name:"Stooq",price:p};}
+  if(sym.endsWith("=X")){let pair=sym.replace("=X","");let r=await fetch(`https://api.frankfurter.app/latest?from=${pair.slice(0,3)}&to=${pair.slice(3)}`);let j=await r.json();return{name:"Frankfurter",price:j.rates[pair.slice(3)]};}
+ }catch(e){}return null;}
+function analyze(sym,cat,d,x){
+ const c=d.c,h=d.h,l=d.l,v=d.v,p=d.price,chg=d.prev?(p/d.prev-1)*100:0;
+ const e12=ema(c,12),e26=ema(c,26),macd=e12-e26,signal=macd*0.8;
+ const bbM=sma(c,20),sd=Math.sqrt(c.slice(-20).reduce((s,y)=>s+(y-bbM)**2,0)/20);
+ const vwap=c.slice(-20).reduce((s,y,i)=>s+y*(v.slice(-20)[i]||0),0)/Math.max(1,v.slice(-20).reduce((s,y)=>s+(y||0),0));
+ let obv=0;for(let i=1;i<c.length;i++)obv+=Math.sign(c[i]-c[i-1])*(v[i]||0);
+ const ind={RSI:rsi(c),MACD:macd,EMA20:ema(c,20),SMA50:sma(c,50),VWAP:vwap,BBup:bbM+2*sd,BBdn:bbM-2*sd,Stoch:stoch(h,l,c),ATR:atr(h,l,c),OBV:obv,ADX:adx(h,l,c),vol:v.at(-1)||0,volAvg:sma(v.map(x=>x||0),20)};
+ let score=0;const why=[];
+ if(ind.RSI>50&&ind.RSI<70){score+=14;why.push("RSI חיובי");}
+ if(macd>signal&&macd>0){score+=14;why.push("MACD חיובי");}
+ if(p>ind.EMA20){score+=12;why.push("מעל EMA20");}
+ if(p>ind.SMA50){score+=12;why.push("מעל SMA50");}
+ if(p>ind.VWAP){score+=10;why.push("מעל VWAP");}
+ if(p>bbM&&p<ind.BBup){score+=8;why.push("בתוך בולינגר עליון");}
+ if(ind.Stoch>50&&ind.Stoch<85){score+=8;why.push("סטוכסטיק חיובי");}
+ if(ind.vol>ind.volAvg*1.3){score+=12;why.push("נפח חריג");}
+ if(ind.ADX>22){score+=10;why.push("מגמה חזקה ADX");}
+ const a=ind.ATR||p*0.02;
+ const hot=score>=70||(cat=="OTC זולות"&&chg>=10);
+ const ageMin=(Date.now()-d.time)/60000;
+ const badge=ageMin<20?["חי",""]:ageMin<60?["מעוכב","delay"]:["סגור/ישן","closed"];
+ return{sym,cat,p,chg,score,ind,why,hot,time:d.time,badge,x,cur:d.cur,
+  buy:[p-a*0.5,p],t1:p+a*1.5,t2:p+a*2.5,stop:p-a*1.2,risk:((a*1.2)/p*100)};}
+async function scan(){
+ $("status").textContent="סורק…";
+ await Promise.allSettled(ASSETS.map(async([sym,cat])=>{
+  try{let d=await fetchYahoo(sym);let x=await cross(sym,d.price);data[sym]=analyze(sym,cat,d,x);}catch(e){}}));
+ $("status").textContent="עודכן "+new Date().toLocaleTimeString("he-IL")+" · מחירים חיים כל 10 שניות";
+ render();alerts();}
+async function livePrices(){
+ await Promise.allSettled(Object.keys(data).map(async sym=>{
+  try{let d=await fetchYahoo(sym);let old=data[sym];old.p=d.price;old.chg=d.prev?(d.price/d.prev-1)*100:old.chg;old.time=d.time;
+   let age=(Date.now()-d.time)/60000;old.badge=age<20?["חי",""]:age<60?["מעוכב","delay"]:["סגור/ישן","closed"];}catch(e){}}));
+ render();}
+function fmt(n){return n>=100?n.toFixed(2):n>=1?n.toFixed(3):n.toFixed(4);}
+function render(){
+ let list=Object.values(data);
+ if(tab=="התראות חמות 🔥")list=list.filter(x=>x.hot);
+ else if(tab!="הכול")list=list.filter(x=>x.cat==tab);
+ list.sort((a,b)=>tab=="OTC זולות"?b.chg-a.chg:b.score-a.score);
+ $("grid").innerHTML=list.map(x=>{let diff=x.x?((x.p/x.x.price-1)*100).toFixed(2)+"%":"—";
+  return `<div class="card ${x.hot?'hot':''}"><span class="sym">${x.sym}</span> <span class="badge ${x.badge[1]}">${x.badge[0]}</span>
+  <div class="price ${x.chg>=0?'up':'dn'}">${fmt(x.p)} ${x.cur} (${x.chg>=0?'+':''}${x.chg.toFixed(2)}%)</div>
+  <div class="small">ציון <span class="score">${x.score}/100</span> ${x.hot?'🔥 התראה חמה':''}<br>
+  מקור: Yahoo Finance · ${new Date(x.time).toLocaleString("he-IL")}<br>
+  אימות צולב: ${x.x?x.x.name+" "+fmt(x.x.price)+" · פער "+diff:"אין מקור שני חינמי"}<br>
+  RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)}<br>
+  EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
+  בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x<br>
+  ${x.why.join(" · ")}<br>
+  <b>קנייה ${fmt(x.buy[0])}–${fmt(x.buy[1])} · יעד1 ${fmt(x.t1)} · יעד2 ${fmt(x.t2)} · סטופ ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%</b><br>
+  <a target="_blank" href="https://www.tradingview.com/symbols/${x.sym.replace('-USD','USD').replace('=X','').replace('=F','')}">TradingView</a> ·
+  <a target="_blank" href="https://finance.yahoo.com/quote/${x.sym}">Yahoo</a> ·
+  <a target="_blank" href="https://www.marketwatch.com/investing/stock/${x.sym.toLowerCase()}">MarketWatch</a> ·
+  <a target="_blank" href="https://www.reuters.com/markets/">Reuters</a> ·
+  <a target="_blank" href="https://www.bloomberg.com/markets">Bloomberg</a> ·
+  <a target="_blank" href="https://www.otcmarkets.com/stock/${x.sym}/overview">OTC Markets</a> ·
+  <a target="_blank" href="https://www.tase.co.il/he">בורסת ת״א</a></div></div>`;}).join("")||"<p>אין נתונים עדיין</p>";}
+function beep(){if(!beepOn)return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)();
+ for(let i=0;i<3;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+ o.frequency.value=880;g.gain.value=0.15;o.start(ctx.currentTime+i*0.35);o.stop(ctx.currentTime+i*0.35+0.25);}
+ navigator.vibrate&&navigator.vibrate([200,100,200,100,200]);}catch(e){}}
+function alerts(){
+ let hot=Object.values(data).filter(x=>x.hot&&!seen.has(x.sym+new Date().toDateString()));
+ if(hot.length){$("banner").style.display="block";
+  $("banner").innerHTML="🔥 התראות חמות חדשות: "+hot.map(x=>x.sym+" ("+x.score+")").join(", ")+' <button onclick="document.getElementById(\'banner\').style.display=\'none\'">עיין בהתראות</button>';
+  hot.forEach(x=>seen.add(x.sym+new Date().toDateString()));
+  localStorage.setItem("seen",JSON.stringify([...seen]));beep();
+  if(Notification&&Notification.permission=="granted")new Notification("סורק שווקים",{body:hot.map(x=>x.sym).join(", ")});}}
+$("scan").onclick=scan;
+$("beepBtn").onclick=()=>{beepOn=true;beep();Notification&&Notification.requestPermission();$("status").textContent="צפצוף ורטט פעילים כשהאתר פתוח";};
+$("testBtn").onclick=()=>{beepOn=true;beep();};
+$("addBtn").onclick=()=>{let s=$("addSym").value.trim().toUpperCase();if(s){ASSETS.push([s,"מניות"]);scan();}};
+scan();setInterval(()=>{if(!document.hidden)livePrices();},10000);
+setInterval(()=>{if(!document.hidden)scan();},300000);
+</script></body></html>
