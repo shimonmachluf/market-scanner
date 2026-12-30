@@ -43,7 +43,9 @@ function atr(h,l,c,n=14){let s=0;for(let i=c.length-n;i<c.length;i++)s+=Math.max
 function adx(h,l,c,n=14){let tr=0,p=0,m=0;for(let i=c.length-n;i<c.length;i++){tr+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));let up=h[i]-h[i-1],dn=l[i-1]-l[i];if(up>dn&&up>0)p+=up;if(dn>up&&dn>0)m+=dn;}let pdi=100*p/tr,mdi=100*m/tr;return (pdi+mdi)==0?0:100*Math.abs(pdi-mdi)/(pdi+mdi);}
 async function fetchYahoo(sym){
  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=6mo&interval=1d&includePrePost=true`;
- let r;try{r=await fetch(url);}catch(e){r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url));}
+ let r=null;const tries=[url,"https://api.allorigins.win/raw?url="+encodeURIComponent(url),"https://corsproxy.io/?url="+encodeURIComponent(url),"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(url)];
+ for(const u of tries){try{let rr=await fetch(u);if(rr.ok){r=rr;break;}}catch(e){}}
+ if(!r)throw new Error("no data");
  const j=await r.json(),res=j.chart.result[0],q=res.indicators.quote[0],m=res.meta;
  const idx=q.close.map((v,i)=>v==null?null:i).filter(v=>v!=null);
  const pick=a=>idx.map(i=>a[i]);
