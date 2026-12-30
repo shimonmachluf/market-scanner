@@ -138,7 +138,7 @@ function fvg(a){let c=a.closes;if(c.length<3)return '-';let l=c[c.length-3],m=c[
   <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)} · FVG ${x.closes.at(-1)>x.closes.at(-3)?'Bullish':'Bearish'} ${new Date(x.time>1e12?x.time:x.time*1000).toLocaleString('he-IL')}<br>
   EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
   בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x</div>
-  <b>סריקת 10 אינדיקטורים:</b> ${x.why.join(" · ")||"אין מגמה חזקה"}<br><b>Stock Intelligence Score:</b> ציון ${x.score}/100 ${x.score>=70?"מגמת עלייה חזקה 🔥":x.score>=50?"מגמה בינונית":"אין מגמה"}<br>
+  <b>סריקת 10 אינדיקטורים:</b> ${x.why.join(" · ")||"אין מגמה חזקה"}<br><b>Stock Intelligence / Fundamental Score:</b> ציון ${x.score}/100 ${x.score>=70?"מגמת עלייה חזקה 🔥":x.score>=50?"מגמה בינונית":"אין מגמה"}<br>
   <div class="trade"><span style="color:#4ade80">🟢 קנייה</span> ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br><span style="color:#facc15">🎯 יעד1</span> ${fmt(x.t1)} · <span style="color:#fb923c">יעד2</span> ${fmt(x.t2)}<br><span style="color:#f87171">🛑 Stop Loss</span> ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%<br>⚖️ יחס סיכון/סיכוי 1:${((x.t1-x.p)/(x.p-x.stop)).toFixed(2)}</div>
   <a target="_blank" href="https://www.tradingview.com/symbols/${x.sym.replace('-USD','USD').replace('=X','').replace('=F','')}">TradingView</a> ·
   <a target="_blank" href="https://finance.yahoo.com/quote/${x.sym}">Yahoo</a> ·
