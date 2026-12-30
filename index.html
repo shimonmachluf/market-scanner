@@ -78,7 +78,7 @@ function analyze(sym,cat,d,x){
  const hot=score>=70||(cat=="OTC זולות"&&chg>=10);
  const ageMin=(Date.now()-d.time)/60000;
  const badge=ageMin<20?["חי",""]:ageMin<60?["מעוכב","delay"]:["סגור/ישן","closed"];
- return{sym,cat,p,chg,score,ind,why,hot,time:d.time,badge,x,cur:d.cur,
+ return{sym,cat,p,chg,score,ind,why,hot,time:d.time,badge,x,cur:d.cur,closes:c.slice(-60),
   buy:[p-a*0.5,p],t1:p+a*1.5,t2:p+a*2.5,stop:p-a*1.2,risk:((a*1.2)/p*100)};}
 async function scan(){
  $("status").textContent="סורק…";
@@ -104,7 +104,7 @@ function render(){
  $("grid").innerHTML=list.map(x=>{let diff=x.x?((x.p/x.x.price-1)*100).toFixed(2)+"%":"—";
   return `<div class="card ${x.hot?'hot':''}"><span class="sym">${x.sym}</span> <span class="badge ${x.badge[1]}">${x.badge[0]}</span>
   <div class="price ${x.chg>=0?'up':'dn'}">${fmt(x.p)} ${x.cur} (${x.chg>=0?'+':''}${x.chg.toFixed(2)}%)</div>
-  <div class="small">ציון <span class="score">${x.score}/100</span> ${x.hot?'🔥 התראה חמה':''}<br>
+  <canvas width="260" height="60" data-spark="${x.sym}" style="width:100%;height:60px"></canvas><div class="small">ציון <span class="score">${x.score}/100</span> ${x.hot?'🔥 התראה חמה':''}<br>
   מקור: Yahoo Finance · ${new Date(x.time).toLocaleString("he-IL")}<br>
   אימות צולב: ${x.x?x.x.name+" "+fmt(x.x.price)+" · פער "+diff:"אין מקור שני חינמי"}<br>
   RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)}<br>
@@ -118,7 +118,10 @@ function render(){
   <a target="_blank" href="https://www.reuters.com/markets/">Reuters</a> ·
   <a target="_blank" href="https://www.bloomberg.com/markets">Bloomberg</a> ·
   <a target="_blank" href="https://www.otcmarkets.com/stock/${x.sym}/overview">OTC Markets</a> ·
-  <a target="_blank" href="https://www.tase.co.il/he">בורסת ת״א</a></div></div>`;}).join("")||"<p>אין נתונים עדיין</p>";}
+  <a target="_blank" href="https://www.tase.co.il/he">בורסת ת״א</a></div></div>`;}).join("")||"<p>אין נתונים עדיין</p>";
+ document.querySelectorAll("canvas[data-spark]").forEach(cv=>{let x=data[cv.dataset.spark];if(!x||!x.closes)return;let ctx=cv.getContext("2d"),a=x.closes,mn=Math.min(...a),mx=Math.max(...a);
+ ctx.strokeStyle=x.chg>=0?"#22c55e":"#ef4444";ctx.lineWidth=2;ctx.beginPath();
+ a.forEach((v,i)=>{let px=i/(a.length-1)*cv.width,py=cv.height-((v-mn)/(mx-mn||1))*(cv.height-6)-3;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();});}
 function beep(){if(!beepOn)return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)();
  for(let i=0;i<3;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
  o.frequency.value=880;g.gain.value=0.15;o.start(ctx.currentTime+i*0.35);o.stop(ctx.currentTime+i*0.35+0.25);}
