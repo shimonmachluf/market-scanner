@@ -96,7 +96,7 @@ function analyze(sym,cat,d,x){
  const a=ind.ATR||p*0.02;
  const hot=score>=70||(cat=="OTC זולות"&&chg>=10);
  const ageMin=(Date.now()-d.time)/60000;
- const badge=ageMin<20?["חי",""]:ageMin<60?["מעוכב","delay"]:["סגור/ישן","closed"];
+ const badge=ageMin<120?["שוק פתוח 🟢",""]:["סגור","closed"];
  return{sym,cat,p,chg,score,ind,why,hot,time:d.time,badge,x,cur:d.cur,closes:c.slice(-60),
   buy:[p-a*0.5,p],t1:p+a*1.5,t2:p+a*2.5,stop:p-a*1.2,risk:((a*1.2)/p*100)};}
 async function scan(){
@@ -112,7 +112,7 @@ async function scan(){
 async function livePrices(){
  await Promise.allSettled(Object.keys(data).map(async sym=>{
   try{let d=await fetchYahoo(sym);let old=data[sym];old.p=d.price;old.chg=d.prev?(d.price/d.prev-1)*100:old.chg;old.time=d.time;
-   let age=(Date.now()-d.time)/60000;old.badge=age<20?["חי",""]:age<60?["מעוכב","delay"]:["סגור/ישן","closed"];}catch(e){}}));
+   let age=(Date.now()-d.time)/60000;old.badge=age<120?["שוק פתוח 🟢",""]:["סגור","closed"];}catch(e){}}));
  render();}
 function fmt(n){return n>=100?n.toFixed(2):n>=1?n.toFixed(3):n.toFixed(4);}
 function fvg(a){let c=a.closes;if(c.length<3)return '-';let l=c[c.length-3],m=c[c.length-2],h=c[c.length-1];return h>l?'Bullish':'Bearish'} function render(){
@@ -155,9 +155,9 @@ function alerts(){
 $("scan").onclick=scan;
 $("beepBtn").onclick=()=>{beepOn=true;beep();Notification&&Notification.requestPermission();$("status").textContent="צפצוף ורטט פעילים כשהאתר פתוח";};
 $("testBtn").onclick=()=>{beepOn=true;beep();};
-$("addBtn").onclick=()=>{let s=$("addSym").value.trim().toUpperCase();if(s){ASSETS.push([s,"מניות"]);scan();}};
-scan();setInterval(()=>{if(!document.hidden)scan();},60000);
-setInterval(()=>{if(!document.hidden)scan();},300000);
+$("addBtn").onclick=()=>{let s=$("addSym").value.trim().toUpperCase();if(s){ASSETS.push([s,"מניות"]);scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);}};
+scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);setInterval(()=>{if(!document.hidden)scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);},60000);
+setInterval(()=>{if(!document.hidden)scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);},300000);
 </script><div id="tvmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:10px">
 <button onclick="document.getElementById('tvmodal').style.display='none'">סגור ✕</button>
 <div>FVG: חפש פער בין נרות בגרף</div><div id="tvchart" style="height:85vh"></div></div>
