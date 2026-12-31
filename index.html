@@ -1,178 +1,588 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סורק שווקים</title>
-<style>body{font-family:system-ui,Arial;background:linear-gradient(180deg,#0b1220,#0f1e3d);min-height:100vh;color:#eef2ff;margin:0;padding:14px}h1{font-size:24px;margin:4px 0}.sub{color:#aab6d3;font-size:13px;line-height:1.5}button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;margin:6px 0 6px 6px;cursor:pointer}.tabs button{background:#1e293b}.tabs button.on{background:#2563eb}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:10px}.card{background:linear-gradient(180deg,#14244a,#111c33);border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.35);border:1px solid #24365e;border-radius:14px;padding:12px}.hot{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b}.sym{font-weight:800;font-size:18px}.price{font-size:20px;font-weight:700}.up{color:#22c55e}.dn{color:#ef4444}.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#14532d;font-size:12px}.badge.delay{background:#713f12}.badge.closed{background:#7f1d1d}.small{font-size:12.5px;color:#b8c4e0;line-height:1.55}.score{font-weight:900;color:#fbbf24;font-size:22px}.trade table{width:100%;border-collapse:collapse}.trade td{border-bottom:1px solid rgba(255,255,255,.25);padding:4px}.ind table{width:100%;border-collapse:collapse}.ind td{border-bottom:1px solid rgba(255,255,255,.15);padding:3px}.trade{background:#14532d;border:2px solid #22c55e;border-radius:12px;padding:10px;font-size:17px;font-weight:900;color:#fff;line-height:1.8;margin:6px 0}.ind{background:#0b1e42;border:1px solid #f59e0b;border-radius:10px;padding:8px;font-size:15px;font-weight:700;color:#fff;line-height:1.7}a{color:#93c5fd}#banner{display:none;background:#7c2d12;padding:12px;border-radius:12px;margin:10px 0;font-weight:700}input{padding:9px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#fff}</style></head><body>
-<h1>📈 סורק שווקים — שידור חי</h1>
-<div class="sub">מחירים מתעדכנים ברציפות כל 10 שניות כשהאתר פתוח, סריקת אינדיקטורים כל 5 דקות. מקור נתונים עיקרי: Yahoo Finance, עם אימות צולב ממקור שני היכן שאפשר (Coinbase לקריפטו, Stooq למניות, Frankfurter למט״ח). קישורי אימות בלבד — אין חיבור חי ישיר אליהם ואין להם API חינמי: TradingView, MarketWatch, Reuters, Bloomberg, OTC Markets, בורסת תל אביב. ת״א מעוכב כ־15 דקות ומסומן. התראות בלבד, לא ייעוץ, לא מבטיח זינוק. כשהאתר סגור אין צפצוף — צפצוף/רטט רק כשהאתר פתוח.</div>
-<div id="banner"></div>
-<button id="scan">סרוק עכשיו</button><button id="beepBtn">הפעל צפצוף ורטט</button><button id="testBtn">בדיקת צפצוף</button>
-<span class="small" id="status">טוען…</span><br>
-<input id="addSym" placeholder="חפש מניה / מדד / קריפטו, למשל NVDA"><button id="addBtn">הוסף</button>
-<div class="sub">דיוק אינדיקטורים: ציון 70+ = מגמה חזקה, לא הבטחה. בדוק תוצאה מול יעד/סטופ.</div><div id="nextUpd" class="sub"></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
-<div class="card" style="margin-top:14px"><div class="sym">בוטים וסורקים דומים</div><div class="small">
-<a target="_blank" href="https://www.tradingview.com/screener/">TradingView Screener</a> · התראות ואינדיקטורים<br>
-<a target="_blank" href="https://trendspider.com/">TrendSpider</a> · סריקה אוטומטית<br>
-<a target="_blank" href="https://www.trade-ideas.com/">Trade Ideas</a> · סורק AI<br>
-<a target="_blank" href="https://finviz.com/screener.ashx">Finviz Screener</a> · סינון מניות<br>
-<a target="_blank" href="https://www.stockrover.com/">Stock Rover</a> · מחקר וסינון
-</div></div><div class="card" style="margin-top:10px"><div class="sym">אתרי מסחר</div><div class="small">
-<a target="_blank" href="https://www.etoro.com/">eToro</a> ·
-<a target="_blank" href="https://www.binance.com/">Binance</a> ·
-<a target="_blank" href="https://www.bitget.com/">Bitget</a> ·
-<a target="_blank" href="https://www.interactivebrokers.com/">Interactive Brokers</a> ·
-<a target="_blank" href="https://www.tase.co.il/he">בורסת תל אביב</a> · <a target="_blank" href="https://www.plus500.com/">Plus500</a>
-</div></div><div class="card" style="margin-top:10px"><div class="sym">חדשות שוק — סריקת פוטנציאל</div><div class="small">
-<a target="_blank" href="https://www.otcmarkets.com/news">OTC Markets News</a> ·
-<a target="_blank" href="https://www.reuters.com/markets/">Reuters Markets</a> ·
-<a target="_blank" href="https://www.bloomberg.com/markets">Bloomberg</a> ·
-<a target="_blank" href="https://www.marketwatch.com/latest-news">MarketWatch</a> ·
-<a target="_blank" href="https://finance.yahoo.com/news/">Yahoo Finance News</a> ·
-<a target="_blank" href="https://www.tradingview.com/news/">TradingView News</a>
-<br>פוטנציאל לעלייה מסומן 🔥 כשציון האינדיקטורים 70+ או OTC זולה עולה 10%+ ביום.</div></div><div class="card" style="margin-top:10px;border-color:#f59e0b"><div class="sym">🕵️ מודיעין עסקי — מגמות ודפוסים</div><div class="small" id="trends"><b>30.12.2026 — 5 מגמות:</b><br>
-1) ⚡ חשמל למרכזי AI: שנאים/מתגים צברי שיא — NRG, GEV, ETN, POWL (אמצע־מתקדם)<br>
-2) ❄️ קירור נוזלי: הזמנות קפצו אצל מתחרות — VRT, MOD, NVT (אמצע)<br>
-3) 🔦 חיבור אופטי: מחסור לייזרים, הזמנות עד 2028-29 — LITE, COHR, CIEN (תחילת־אמצע)<br>
-4) 🛡️ הגנה מרחפנים: צברי שיא — AVAV, KTOS, ONDS (תחילה)<br>
-5) 💊 ייצור GLP-1: בניית כושר ענק — LLY, NVO (אמצע־מתקדם)<br>
-דפוס: אותו צוואר בקבוק בדוחות מתחרות = ביקוש מאומת. לא ייעוץ, אין הבטחה.</div></div><div class="card" style="margin-top:10px"><div class="sym">API נתונים</div><div class="small">
-<a target="_blank" href="https://www.alphavantage.co/support/#api-key">Alpha Vantage API חינם</a> ·
-<a target="_blank" href="https://twelvedata.com/">Twelve Data API</a> ·
-<a target="_blank" href="https://finnhub.io/">Finnhub API</a> ·
-<a target="_blank" href="https://www.binance.com/en/binance-api">Binance API</a> ·
-<a target="_blank" href="https://docs.cloud.coinbase.com/">Coinbase API</a>
-<br>האתר כבר עובד עם Yahoo Finance בלי מפתח. API עם מפתח = הרשמה חינם באתר שלהם.</div></div><div class="card" style="margin-top:10px"><div class="sym">מחקר מניות מתקדם</div><div class="small">
-<b>M&A:</b> <a target="_blank" href="https://www.reuters.com/markets/deals/">Reuters Deals</a> · <a target="_blank" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K">SEC 8-K</a><br>
-<b>Institutional Flow:</b> <a target="_blank" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=13F">SEC 13F</a> · <a target="_blank" href="https://fintel.io/">Fintel</a><br>
-<b>AI Early Signals:</b> ציון 70+ באתר = אות מוקדם · <a target="_blank" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4">Insider Form 4</a><br>
-<b>Financials:</b> <a target="_blank" href="https://finance.yahoo.com/">Yahoo Finance</a> · <a target="_blank" href="https://www.google.com/finance/">Google Finance</a>
-</div></div><div class="card" style="margin-top:10px"><div class="sym">AI Stock Intelligence</div><div class="small">
-חיפוש מניה למעלה פותח גרף חי. מקורות אמת: SEC EDGAR, Yahoo Finance, Alpha Vantage, Twelve Data, Finnhub.<br>
-<a target="_blank" href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> · <a target="_blank" href="https://finance.yahoo.com/">Yahoo</a> · <a target="_blank" href="https://www.google.com/finance/">Google Finance</a> · <a target="_blank" href="https://www.nasdaq.com/market-activity/stocks">Nasdaq</a>
-<br>דוחות, מוסדיים, אינסיידרים, M&A, אנליסטים, חדשות, מתחרים, תחזית — בקישורי המקור, עם תאריך ומקור. לא ממציאים נתונים.
-</div></div><div class="card"><div class="sym">טבלאות מחקר</div><table style="width:100%;font-size:14px"><tr><th>קטגוריה</th><th>מקור</th></tr><tr><td>Financials</td><td>SEC/Yahoo</td></tr><tr><td>Institutional</td><td>13F</td></tr><tr><td>Insider</td><td>Form 4</td></tr><tr><td>M&A</td><td>Reuters/8-K</td></tr><tr><td>Analysts</td><td>Yahoo</td></tr></table></div><div class="tradingview-widget-container"><script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NYSE:NRG","title":"NRG"},{"proName":"BITSTAMP:BTCUSD","title":"BTC"}],"colorTheme":"dark","locale":"he"}</script></div><script>
-const ASSETS=[
-["NRG","מגמות 🕵️"],["GEV","מגמות 🕵️"],["ETN","מגמות 🕵️"],["POWL","מגמות 🕵️"],["VRT","מגמות 🕵️"],["MOD","מגמות 🕵️"],["NVT","מגמות 🕵️"],["LITE","מגמות 🕵️"],["COHR","מגמות 🕵️"],["CIEN","מגמות 🕵️"],["AVAV","מגמות 🕵️"],["KTOS","מגמות 🕵️"],["ONDS","מגמות 🕵️"],["LLY","מגמות 🕵️"],["NVO","מגמות 🕵️"],["SPY","מדדים"],["QQQ","מדדים"],["DIA","מדדים"],["^VIX","מדדים"],
-["NVDA","מניות"],["AAPL","מניות"],["MSFT","מניות"],["TSLA","מניות"],["AMZN","מניות"],["META","מניות"],["AMD","מניות"],["ASML","מניות"],
-["FNMA","OTC"],["BYDDY","OTC"],["BBBXF","OTC"],["SHERF","OTC"],
-["CLNV","OTC זולות"],["DPLS","OTC זולות"],["CYDY","OTC זולות"],["NWBO","OTC זולות"],["AAWH","OTC זולות"],["ENZC","OTC זולות"],
-["BTC-USD","קריפטו"],["ETH-USD","קריפטו"],["SOL-USD","קריפטו"],["XRP-USD","קריפטו"],
-["GC=F","סחורות"],["SI=F","סחורות"],["CL=F","סחורות"],["NG=F","סחורות"],
-["TLT","אג״ח"],["IEF","אג״ח"],["HYG","אג״ח"],["^TNX","אג״ח"],
-["EURUSD=X","מט״ח"],["USDJPY=X","מט״ח"],["GBPUSD=X","מט״ח"],["USDILS=X","מט״ח"],
-["LUMI.TA","ת״א"],["POLI.TA","ת״א"],["TEVA.TA","ת״א"],["ESLT.TA","ת״א"]];
-let tab="הכול",data={},beepOn=false,seen=new Set(JSON.parse(localStorage.getItem("seen")||"[]"));
-const $=id=>document.getElementById(id);
-const tabs=["הכול","התראות חמות 🔥",...new Set(ASSETS.map(a=>a[1]))];
-$("tabs").innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}</button>`).join("");
-$("tabs").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));render();}};
-const ema=(a,n)=>{let k=2/(n+1),e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e;};
-const sma=(a,n)=>a.slice(-n).reduce((x,y)=>x+y,0)/Math.min(n,a.length);
-function rsi(c,n=14){let g=0,l=0;for(let i=c.length-n;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l-=d;}return l==0?100:100-100/(1+g/l);}
-function stoch(h,l,c,n=14){let hh=Math.max(...h.slice(-n)),ll=Math.min(...l.slice(-n));return hh==ll?50:(c.at(-1)-ll)/(hh-ll)*100;}
-function atr(h,l,c,n=14){let s=0;for(let i=c.length-n;i<c.length;i++)s+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));return s/n;}
-function adx(h,l,c,n=14){let tr=0,p=0,m=0;for(let i=c.length-n;i<c.length;i++){tr+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));let up=h[i]-h[i-1],dn=l[i-1]-l[i];if(up>dn&&up>0)p+=up;if(dn>up&&dn>0)m+=dn;}let pdi=100*p/tr,mdi=100*m/tr;return (pdi+mdi)==0?0:100*Math.abs(pdi-mdi)/(pdi+mdi);}
-async function fetchYahoo(sym){
- const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=6mo&interval=1d&includePrePost=true`;
- let r=null;const tries=[url,"https://api.allorigins.win/raw?url="+encodeURIComponent(url),"https://corsproxy.io/?url="+encodeURIComponent(url),"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(url)];
- for(const u of tries){try{let rr=await fetch(u);if(rr.ok){r=rr;break;}}catch(e){}}
- if(!r)throw new Error("no data");
- const j=await r.json(),res=j.chart.result[0],q=res.indicators.quote[0],m=res.meta;
- const idx=q.close.map((v,i)=>v==null?null:i).filter(v=>v!=null);
- const pick=a=>idx.map(i=>a[i]);
- return{price:m.regularMarketPrice,prev:m.chartPreviousClose||m.previousClose,time:m.regularMarketTime*1000,
-  c:pick(q.close),h:pick(q.high),l:pick(q.low),v:pick(q.volume),cur:m.currency||""};}
-async function cross(sym,price){
- try{
-  if(sym.endsWith("-USD")){let r=await fetch(`https://api.coinbase.com/v2/prices/${sym.replace("-USD","-USD")}/spot`);let j=await r.json();return{name:"Coinbase",price:+j.data.amount};}
-  if(/^[A-Z]{1,5}$/.test(sym)){let r=await fetch(`https://stooq.com/q/l/?s=${sym.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`);let t=await r.text();let p=+t.trim().split("\n")[1].split(",")[6];if(p>0)return{name:"Stooq",price:p};}
-  if(sym.endsWith("=X")){let pair=sym.replace("=X","");let r=await fetch(`https://api.frankfurter.app/latest?from=${pair.slice(0,3)}&to=${pair.slice(3)}`);let j=await r.json();return{name:"Frankfurter",price:j.rates[pair.slice(3)]};}
- }catch(e){}return null;}
-function analyze(sym,cat,d,x){
- const c=d.c,h=d.h,l=d.l,v=d.v,p=d.price,chg=d.prev?(p/d.prev-1)*100:0;
- const e12=ema(c,12),e26=ema(c,26),macd=e12-e26,signal=macd*0.8;
- const bbM=sma(c,20),sd=Math.sqrt(c.slice(-20).reduce((s,y)=>s+(y-bbM)**2,0)/20);
- const vwap=c.slice(-20).reduce((s,y,i)=>s+y*(v.slice(-20)[i]||0),0)/Math.max(1,v.slice(-20).reduce((s,y)=>s+(y||0),0));
- let obv=0;for(let i=1;i<c.length;i++)obv+=Math.sign(c[i]-c[i-1])*(v[i]||0);
- const ind={RSI:rsi(c),MACD:macd,EMA20:ema(c,20),SMA50:sma(c,50),VWAP:vwap,BBup:bbM+2*sd,BBdn:bbM-2*sd,Stoch:stoch(h,l,c),ATR:atr(h,l,c),OBV:obv,ADX:adx(h,l,c),vol:v.at(-1)||0,volAvg:sma(v.map(x=>x||0),20)};
- let score=0;const why=[];
- if(ind.RSI>50&&ind.RSI<70){score+=14;why.push("RSI חיובי");}
- if(macd>signal&&macd>0){score+=14;why.push("MACD חיובי");}
- if(p>ind.EMA20){score+=12;why.push("מעל EMA20");}
- if(p>ind.SMA50){score+=12;why.push("מעל SMA50");}
- if(p>ind.VWAP){score+=10;why.push("מעל VWAP");}
- if(p>bbM&&p<ind.BBup){score+=8;why.push("בתוך בולינגר עליון");}
- if(ind.Stoch>50&&ind.Stoch<85){score+=8;why.push("סטוכסטיק חיובי");}
- if(ind.vol>ind.volAvg*1.3){score+=12;why.push("נפח חריג");}
- if(ind.ADX>22){score+=10;why.push("מגמה חזקה ADX");}
- const a=ind.ATR||p*0.02;
- const hot=score>=70||(cat=="OTC זולות"&&chg>=10);
- const ageMin=(Date.now()-d.time)/60000;
- const badge=ageMin<120?["שוק פתוח 🟢",""]:["סגור","closed"];
- return{sym,cat,p,chg,score,ind,why,hot,time:d.time,badge,x,cur:d.cur,closes:c.slice(-60),
-  buy:[p-a*0.5,p],t1:p+a*1.5,t2:p+a*2.5,stop:p-a*1.2,risk:((a*1.2)/p*100)};}
-async function scan(){
- $("status").textContent="סורק…";
- let loaded=false;
- try{let r=await fetch("data.json?t="+Date.now());let j=await r.json();
-  for(const[sym,cat]of ASSETS){let d=j.data[sym];if(d){data[sym]=analyze(sym,cat,d,null);loaded=true;}}
- }catch(e){}
- if(!loaded)await Promise.allSettled(ASSETS.map(async([sym,cat])=>{
-  try{let d=await fetchYahoo(sym);let x=await cross(sym,d.price);data[sym]=analyze(sym,cat,d,x);}catch(e){}}));
- $("status").textContent="עודכן "+new Date().toLocaleTimeString("he-IL")+" · מחירים חיים כל 10 שניות";
- render();alerts();}
-async function livePrices(){
- await Promise.allSettled(Object.keys(data).map(async sym=>{
-  try{let d=await fetchYahoo(sym);let old=data[sym];old.p=d.price;old.chg=d.prev?(d.price/d.prev-1)*100:old.chg;old.time=d.time;
-   let age=(Date.now()-d.time)/60000;old.badge=age<120?["שוק פתוח 🟢",""]:["סגור","closed"];}catch(e){}}));
- render();}
-function fmt(n){return n>=100?n.toFixed(2):n>=1?n.toFixed(3):n.toFixed(4);}
-function fvg(a){let c=a.closes;if(c.length<3)return '-';let l=c[c.length-3],m=c[c.length-2],h=c[c.length-1];return h>l?'Bullish':'Bearish'} function render(){
- let list=Object.values(data);
- if(tab=="התראות חמות 🔥")list=list.filter(x=>x.hot);
- else if(tab!="הכול")list=list.filter(x=>x.cat==tab);
- list.sort((a,b)=>tab=="OTC זולות"?b.chg-a.chg:b.score-a.score);
- $("grid").innerHTML=list.map(x=>{let diff=x.x?((x.p/x.x.price-1)*100).toFixed(2)+"%":"—";
-  return `<div class="card ${x.hot?'hot':''}"><span class="sym">${x.sym}</span> <span class="badge ${x.badge[1]}">${x.badge[0]}</span>
-  <div class="price ${x.chg>=0?'up':'dn'}">${fmt(x.p)} ${x.cur} (${x.chg>=0?'+':''}${x.chg.toFixed(2)}%)</div>
-  <button onclick="research('${x.sym}')">📊 גרף TradingView</button><canvas width="260" height="60" data-spark="${x.sym}" style="width:100%;height:60px"></canvas><div class="small">ציון <span class="score">${x.score}/100</span> ${x.hot?'🔥 התראה חמה':''}<br>
-  מקור: Yahoo Finance · ${new Date(x.time).toLocaleString("he-IL")}<br>
-  אימות צולב: ${x.x?x.x.name+" "+fmt(x.x.price)+" · פער "+diff:"אין מקור שני חינמי"}<br>
-  <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${x.ind.MACD.toFixed(3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)} · FVG ${x.closes.at(-1)>x.closes.at(-3)?'Bullish':'Bearish'} ${new Date(x.time>1e12?x.time:x.time*1000).toLocaleString('he-IL')}<br>
-  EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
-  בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ${(x.ind.vol/Math.max(1,x.ind.volAvg)).toFixed(1)}x</div>
-  <b>סריקת 10 אינדיקטורים:</b> ${x.why.join(" · ")||"אין מגמה חזקה"}<br><b>Stock Intelligence / Fundamental Score:</b> ציון ${x.score}/100 ${x.score>=70?"מגמת עלייה חזקה 🔥":x.score>=50?"מגמה בינונית":"אין מגמה"}<br>
-  <div class="trade"><span style="color:#4ade80">🟢 קנייה</span> ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br><span style="color:#facc15">🎯 יעד1</span> ${fmt(x.t1)} · <span style="color:#fb923c">יעד2</span> ${fmt(x.t2)}<br><span style="color:#f87171">🛑 Stop Loss</span> ${fmt(x.stop)} · סיכון ${x.risk.toFixed(1)}%<br>⚖️ יחס סיכון/סיכוי 1:${((x.t1-x.p)/(x.p-x.stop)).toFixed(2)}</div>
-  <a target="_blank" href="https://www.tradingview.com/symbols/${x.sym.replace('-USD','USD').replace('=X','').replace('=F','')}">TradingView</a> ·
-  <a target="_blank" href="https://finance.yahoo.com/quote/${x.sym}">Yahoo</a> ·
-  <a target="_blank" href="https://www.marketwatch.com/investing/stock/${x.sym.toLowerCase()}">MarketWatch</a> ·
-  <a target="_blank" href="https://www.reuters.com/markets/">Reuters</a> ·
-  <a target="_blank" href="https://www.bloomberg.com/markets">Bloomberg</a> ·
-  <a target="_blank" href="https://www.otcmarkets.com/stock/${x.sym}/overview">OTC Markets</a> ·
-  <a target="_blank" href="https://www.tase.co.il/he">בורסת ת״א</a></div></div>`;}).join("")||"<p>אין נתונים עדיין</p>";
- document.querySelectorAll("canvas[data-spark]").forEach(cv=>{let x=data[cv.dataset.spark];if(!x||!x.closes)return;let ctx=cv.getContext("2d"),a=x.closes,mn=Math.min(...a),mx=Math.max(...a);
- ctx.strokeStyle=x.chg>=0?"#22c55e":"#ef4444";ctx.lineWidth=2;ctx.beginPath();
- a.forEach((v,i)=>{let px=i/(a.length-1)*cv.width,py=cv.height-((v-mn)/(mx-mn||1))*(cv.height-6)-3;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();});}
-function beep(){if(!beepOn)return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)();
- for(let i=0;i<3;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
- o.frequency.value=880;g.gain.value=0.15;o.start(ctx.currentTime+i*0.35);o.stop(ctx.currentTime+i*0.35+0.25);}
- navigator.vibrate&&navigator.vibrate([200,100,200,100,200]);}catch(e){}}
-function alerts(){
- let hot=Object.values(data).filter(x=>x.hot&&!seen.has(x.sym+new Date().toDateString()));
- if(hot.length){$("banner").style.display="block";
-  $("banner").innerHTML="🔥 התראות חמות חדשות: "+hot.map(x=>x.sym+" ("+x.score+")").join(", ")+' <button onclick="document.getElementById(\'banner\').style.display=\'none\'">עיין בהתראות</button>';
-  hot.forEach(x=>seen.add(x.sym+new Date().toDateString()));
-  localStorage.setItem("seen",JSON.stringify([...seen]));beep();
-  if(Notification&&Notification.permission=="granted")new Notification("סורק שווקים",{body:hot.map(x=>x.sym).join(", ")});}}
-$("scan").onclick=scan;
-$("beepBtn").onclick=()=>{beepOn=true;beep();Notification&&Notification.requestPermission();$("status").textContent="צפצוף ורטט פעילים כשהאתר פתוח";};
-$("testBtn").onclick=()=>{beepOn=true;beep();};
-$("addBtn").onclick=()=>{let s=$("addSym").value.trim().toUpperCase();if(s){ASSETS.push([s,"מניות"]);scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);}};
-scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);setInterval(()=>{if(!document.hidden)scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);},60000);
-setInterval(()=>{if(!document.hidden)scan();setInterval(()=>{let m=15-(new Date().getMinutes()%15);document.getElementById('nextUpd').textContent='עדכון הבא בעוד '+m+' דקות'},1000);},300000);
-</script><div id="tvmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:10px">
-<button onclick="document.getElementById('tvmodal').style.display='none'">סגור ✕</button>
-<div>FVG: חפש פער בין נרות בגרף</div><div id="tvchart" style="height:85vh"></div></div>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סורק שווקים</title>
+<meta name="description" content="סורק שווקים בעברית: מניות, OTC, קריפטו, סחורות, אג״ח, מדדים, מט״ח, חוזים, תל אביב ואירופה. 10 אינדיקטורים + FVG, ציון, תוכנית מסחר, מחקר SEC וחדשות.">
+<style>
+:root{--bg:#fff;--surface:#f8f9fa;--card:#fff;--border:#dadce0;--text:#202124;--muted:#5f6368;--blue:#1a73e8;--green:#137333;--green-bg:#e6f4ea;--red:#a50e0e;--red-bg:#fce8e6;--amber:#b06000;--amber-bg:#fef7e0}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
+header{border-bottom:1px solid var(--border);padding:14px 18px 10px;position:sticky;top:0;background:#fff;z-index:20}
+h1{font-size:24px;margin:0;font-weight:600}h1 .dot{color:var(--blue)}
+.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-top:4px;max-width:1100px}
+main{max-width:1280px;margin:0 auto;padding:14px 18px 40px}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+input[type=search]{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--border);border-radius:24px;font-size:16px;background:var(--surface)}
+button{border:1px solid var(--border);background:#fff;color:var(--blue);border-radius:24px;padding:9px 16px;font-size:14px;cursor:pointer;font-weight:600}
+button:hover{background:#f0f4ff}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#status{color:var(--muted);font-size:13px}
+#banner{display:none;background:var(--amber-bg);border:1px solid #f9ab78;color:#7a3b00;padding:12px 14px;border-radius:12px;margin:12px 0;font-weight:600}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 2px}
+.strip .chip{min-width:150px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--card)}
+.strip .chip:hover{box-shadow:0 1px 6px rgba(60,64,67,.25)}
+.chip .s{font-weight:700;font-size:14px}.chip .p{font-size:18px;margin-top:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--card)}
+.card:hover{box-shadow:0 1px 8px rgba(60,64,67,.22)}
+.card.hot{border-color:#f9ab78;box-shadow:0 0 0 1px #f9ab78}
+.sym{font-weight:800;font-size:19px}.name{color:var(--muted);font-size:12.5px}
+.price{font-size:23px;font-weight:600;margin:4px 0}
+.up{color:var(--green)}.dn{color:var(--red)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--green-bg);color:var(--green)}
+.badge.delay{background:var(--amber-bg);color:var(--amber)}
+.badge.closed{background:var(--red-bg);color:var(--red)}
+.badge.src{background:var(--surface);color:var(--muted);font-weight:600}
+.scorebar{height:8px;background:#e8eaed;border-radius:99px;overflow:hidden;margin:6px 0}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,#f9ab78,#137333)}
+.small{font-size:12.5px;color:var(--muted);line-height:1.6}
+.trade{background:var(--green-bg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.75}
+.ind{background:var(--surface);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.7}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--surface)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px}
+section{margin-top:26px}h2{font-size:20px;font-weight:600;margin:0 0 10px}
+#research{display:none;border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:18px}
+.scores{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.scorebox{border:1px solid var(--border);border-radius:14px;padding:12px 18px;text-align:center;min-width:150px}
+.scorebox b{font-size:30px;display:block}
+#tvchart{height:480px;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:10px 0}
+#candles{width:100%;height:260px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.newsitem{border-bottom:1px solid var(--border);padding:10px 2px}
+.tag{display:inline-block;background:#e8f0fe;color:var(--blue);border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700;margin-inline-start:4px}
+.links{line-height:2;font-size:14px}
+footer{color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px solid var(--border);margin-top:30px;padding-top:14px}
+@media(max-width:640px){#tvchart{height:380px}.price{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>סורק שווקים<span class="dot">.</span></h1>
+  <div class="sub">
+    מניות · OTC ו־OTC זולות · קריפטו · סחורות · אג״ח · מדדים · מט״ח · חוזים עתידיים · תל אביב · אירופה.
+    10 אינדיקטורים + FVG, ציון חוזק 70+ עם אזור קנייה, יעד 1, יעד 2, סטופ, סיכון % ויחס סיכון/סיכוי.
+    מקורות חינמיים בלבד: מחירים מ־Yahoo Finance בעדכון כל 5 דקות (GitHub Actions), קריפטו חי מ־Coinbase בדפדפן,
+    מחקר ודיווחים מ־SEC EDGAR, כותרות חדשות מ־Google News עם מקור ותאריך.
+    תל אביב ו־OTC מעוכבים ומסומנים כך. TradingView, Bloomberg, Reuters, MarketWatch ו־Google Finance הם קישורי אימות בלבד, לא חיבור נתונים.
+    ציון הוא חוזק מגמה, לא הסתברות ולא הבטחת עלייה.
+  </div>
+  <div class="searchbar">
+    <input id="search" type="search" list="symlist" placeholder="חפש מניה / מדד / קריפטו, למשל NVDA, BTC, LUMI.TA" autocomplete="off">
+    <datalist id="symlist"></datalist>
+    <button id="searchBtn" class="primary">חפש וסרוק</button>
+    <button id="scanBtn">סרוק עכשיו</button>
+    <button id="beepBtn">הפעל צפצוף ורטט</button>
+    <button id="exportBtn">ייצוא לאקסל (CSV)</button>
+    <span id="status">טוען…</span>
+  </div>
+  <div class="sub" id="countdown"></div>
+</header>
+<main>
+  <div id="banner"></div>
+  <div class="strip" id="strip"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="searchbar" style="margin:0 0 12px">
+    <button id="viewCards" class="on">כרטיסים</button>
+    <button id="viewTable">טבלה</button>
+    <span class="small">לחיצה על כרטיס פותחת מחקר מלא: גרף נרות TradingView, כל האינדיקטורים, טבלאות SEC, חדשות וציונים.</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="tablewrap" id="tablewrap" style="display:none"></div>
+
+  <section id="research"></section>
+
+  <section>
+    <h2>חדשות ומודיעין עסקי</h2>
+    <div class="tabs" id="newstabs"></div>
+    <div id="news"><p class="small">טוען חדשות…</p></div>
+  </section>
+
+  <section>
+    <h2>AI Early Signals</h2>
+    <div id="signals" class="small">מחשב אותות…</div>
+  </section>
+
+  <section>
+    <h2>טבלת סריקה מלאה</h2>
+    <div class="tablewrap" id="fulltable"></div>
+  </section>
+
+  <section class="links">
+    <h2>קישורי אימות ומחקר</h2>
+    <a target="_blank" rel="noopener" href="https://www.tradingview.com/screener/">TradingView Screener</a> ·
+    <a target="_blank" rel="noopener" href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> ·
+    <a target="_blank" rel="noopener" href="https://finance.yahoo.com/">Yahoo Finance</a> ·
+    <a target="_blank" rel="noopener" href="https://www.google.com/finance/">Google Finance</a> ·
+    <a target="_blank" rel="noopener" href="https://www.marketwatch.com/latest-news">MarketWatch</a> ·
+    <a target="_blank" rel="noopener" href="https://www.reuters.com/markets/">Reuters Markets</a> ·
+    <a target="_blank" rel="noopener" href="https://www.bloomberg.com/markets">Bloomberg Markets</a> ·
+    <a target="_blank" rel="noopener" href="https://www.otcmarkets.com/">OTC Markets</a> ·
+    <a target="_blank" rel="noopener" href="https://www.tase.co.il/he">בורסת תל אביב</a> ·
+    <a target="_blank" rel="noopener" href="https://finviz.com/screener.ashx">Finviz Screener</a>
+    <br>
+    אתרי מסחר (קישורים בלבד, הסורק לא מחובר לחשבון ולא מבצע עסקאות):
+    <a target="_blank" rel="noopener" href="https://www.etoro.com/">eToro</a> ·
+    <a target="_blank" rel="noopener" href="https://www.binance.com/">Binance</a> ·
+    <a target="_blank" rel="noopener" href="https://www.bitget.com/">Bitget</a> ·
+    <a target="_blank" rel="noopener" href="https://www.interactivebrokers.com/">Interactive Brokers</a> ·
+    <a target="_blank" rel="noopener" href="https://www.plus500.com/">Plus500</a>
+  </section>
+
+  <footer>
+    מידע בלבד, לא ייעוץ השקעות. אינדיקטורים מזהים מבנים שלפעמים קודמים לעלייה ואינם מבטיחים זינוק.
+    מחירי Yahoo מתעדכנים כאן כל 5 דקות ואינם מובטחים בזמן אמת; תל אביב ו־OTC מעוכבים.
+    קריפטו מתעדכן חי מ־Coinbase כל 10 שניות כשהאתר פתוח. צפצוף ורטט עובדים רק כשהאתר פתוח ואחרי הפעלה ידנית.
+    איפה שאין נתון ממקור חינמי כתוב "אין נתון" — לא ממציאים מספרים. לפני קנייה בדוק מחיר עדכני, נזילות ומרווח, במיוחד ב־OTC זולות.
+  </footer>
+</main>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-function tvSymbol(sym){return sym.replace('-USD','USD').replace('=X','').replace('=F','').replace('^','').replace('.TA','');}
-function research(sym){openTV(sym);window.open("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK="+sym+"&type=10-K","_blank");window.open("https://finance.yahoo.com/quote/"+sym,"_blank")} function openTV(sym){document.getElementById('tvmodal').style.display='block';document.getElementById('tvchart').innerHTML='';
- new TradingView.widget({container_id:'tvchart',symbol:tvSymbol(sym),interval:'D',theme:'dark',style:'1',locale:'he',autosize:true,studies:['RSI@tv-basicstudies','MACD@tv-basicstudies','BB@tv-basicstudies','Stochastic@tv-basicstudies','ATR@tv-basicstudies','OBV@tv-basicstudies','ADX@tv-basicstudies','VWAP@tv-basicstudies','MAExp@tv-basicstudies','MASimple@tv-basicstudies']});}
-</script></body></html>
+"use strict";
+const $=id=>document.getElementById(id);
+const CAT_HE={stocks:"מניות",indices:"מדדים",otc:"OTC",otc_cheap:"OTC זולות",crypto:"קריפטו",commodities:"סחורות",bonds:"אג״ח",forex:"מט״ח",futures:"חוזים עתידיים",tase:"תל אביב",europe:"אירופה"};
+let DB=null,assets={},tab="hot",view="cards",beepOn=false,newsFilter="הכול",currentSym=null,tvInterval="D";
+let seen=new Set(JSON.parse(localStorage.getItem("seenHot")||"[]"));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d)=>n==null||!isFinite(n)?"אין נתון":Number(n).toLocaleString("en-US",{minimumFractionDigits:d??(Math.abs(n)>=100?2:Math.abs(n)>=1?2:4),maximumFractionDigits:d??(Math.abs(n)>=100?2:Math.abs(n)>=1?3:5)});
+const fmtBig=n=>n==null?"אין נתון":Math.abs(n)>=1e12?(n/1e12).toFixed(2)+"T":Math.abs(n)>=1e9?(n/1e9).toFixed(2)+"B":Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":fmt(n,0);
+const dt=ms=>ms?new Date(ms).toLocaleString("he-IL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"אין נתון";
+
+/* ---------- indicators ---------- */
+function emaSeries(a,n){const k=2/(n+1),out=[];let e=a[0];for(let i=0;i<a.length;i++){e=i?a[i]*k+e*(1-k):a[0];out.push(e);}return out;}
+const sma=(a,n)=>{const s=a.slice(-n);return s.reduce((x,y)=>x+y,0)/s.length;};
+function rsi(c,n=14){if(c.length<=n)return 50;let g=0,l=0;for(let i=c.length-n;i<c.length;i++){const d=c[i]-c[i-1];if(d>0)g+=d;else l-=d;}return l===0?100:100-100/(1+g/l);}
+function stoch(h,l,c,n=14){const hh=Math.max(...h.slice(-n)),ll=Math.min(...l.slice(-n));return hh===ll?50:(c.at(-1)-ll)/(hh-ll)*100;}
+function atr(h,l,c,n=14){let s=0;for(let i=c.length-n;i<c.length;i++)s+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));return s/n;}
+function adx(h,l,c,n=14){let tr=0,p=0,m=0;for(let i=c.length-n;i<c.length;i++){tr+=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));const up=h[i]-h[i-1],dn=l[i-1]-l[i];if(up>dn&&up>0)p+=up;if(dn>up&&dn>0)m+=dn;}if(!tr)return 0;const pdi=100*p/tr,mdi=100*m/tr;return(pdi+mdi)===0?0:100*Math.abs(pdi-mdi)/(pdi+mdi);}
+function fvg(h,l){ // last fair-value gap in the last 25 bars
+  for(let i=h.length-1;i>=Math.max(2,h.length-25);i--){
+    if(l[i]>h[i-2])return{dir:"Bullish",low:h[i-2],high:l[i],barsAgo:h.length-1-i};
+    if(h[i]<l[i-2])return{dir:"Bearish",low:h[i],high:l[i-2],barsAgo:h.length-1-i};
+  }return null;}
+function analyze(sym,cat,d){
+  const c=d.c,h=d.h,l=d.l,v=d.v||[],p=d.price;
+  const chg=d.prev?(p/d.prev-1)*100:0;
+  const e12=emaSeries(c,12),e26=emaSeries(c,26);
+  const macdLine=c.map((_,i)=>e12[i]-e26[i]);
+  const macd=macdLine.at(-1),signal=emaSeries(macdLine.slice(-60),9).at(-1);
+  const ema20=emaSeries(c,20).at(-1),sma50=sma(c,50),sma20=sma(c,20);
+  const sd=Math.sqrt(c.slice(-20).reduce((s,y)=>s+(y-sma20)**2,0)/20);
+  const v20=v.slice(-20),c20=c.slice(-20);
+  const vwap=v20.reduce((s,y)=>s+(y||0),0)>0?c20.reduce((s,y,i)=>s+y*(v20[i]||0),0)/v20.reduce((s,y)=>s+(y||0),0):sma20;
+  let obv=0;for(let i=1;i<c.length;i++)obv+=Math.sign(c[i]-c[i-1])*(v[i]||0);
+  const vol=v.at(-1)||0,volAvg=sma(v.map(x=>x||0),20);
+  const ind={RSI:rsi(c),MACD:macd,MACDsig:signal,EMA20:ema20,SMA50:sma50,VWAP:vwap,
+    BBup:sma20+2*sd,BBmid:sma20,BBdn:sma20-2*sd,Stoch:stoch(h,l,c),ATR:atr(h,l,c),
+    OBV:obv,vol,volAvg,volRatio:volAvg?vol/volAvg:0,ADX:adx(h,l,c),FVG:fvg(h,l)};
+  let score=0;const why=[],against=[];
+  const add=(pts,ok,good,bad)=>{if(ok){score+=pts;why.push(good);}else against.push(bad);};
+  add(12,ind.RSI>50&&ind.RSI<72,"RSI חיובי ("+ind.RSI.toFixed(0)+")","RSI לא חיובי ("+ind.RSI.toFixed(0)+")");
+  add(14,macd>signal&&macd>0,"MACD מעל קו האות","MACD חלש");
+  add(10,p>ema20,"מחיר מעל EMA20","מחיר מתחת EMA20");
+  add(10,p>sma50,"מחיר מעל SMA50","מחיר מתחת SMA50");
+  add(8,p>vwap,"מחיר מעל VWAP","מחיר מתחת VWAP");
+  add(8,p>sma20&&p<ind.BBup,"חצי עליון של בולינגר","לא בחצי עליון של בולינגר");
+  add(8,ind.Stoch>50&&ind.Stoch<88,"סטוכסטיק חיובי ("+ind.Stoch.toFixed(0)+")","סטוכסטיק חלש ("+ind.Stoch.toFixed(0)+")");
+  add(12,ind.volRatio>1.3,"נפח חריג ×"+ind.volRatio.toFixed(1),"נפח רגיל ×"+ind.volRatio.toFixed(1));
+  add(10,ind.ADX>22,"מגמה חזקה ADX "+ind.ADX.toFixed(0),"מגמה חלשה ADX "+ind.ADX.toFixed(0));
+  add(8,!!(ind.FVG&&ind.FVG.dir==="Bullish"),"FVG שורי פתוח","אין FVG שורי קרוב");
+  const a=ind.ATR||p*0.02;
+  const buyLow=p-a*0.5,buyHigh=p,t1=p+a*1.5,t2=p+a*2.5,stop=p-a*1.2;
+  const hot=score>=70||(cat==="otc_cheap"&&chg>=10);
+  return{sym,cat,name:d.name||sym,exchange:d.exchange||"",p,prev:d.prev,chg,score,ind,why,against,hot,
+    time:d.time,cur:d.cur||"",hi52:d.hi52,lo52:d.lo52,closes:c,opens:d.o||c,highs:h,lows:l,vols:v,times:d.t||[],
+    buy:[buyLow,buyHigh],t1,t2,stop,riskPct:(p-stop)/p*100,rr:(t1-p)/Math.max(p-stop,1e-9)};
+}
+function catOf(sym){for(const[cat,syms]of Object.entries(DB.universe))if(syms.includes(sym))return cat;return"stocks";}
+function rebuild(){
+  assets={};
+  for(const sym of Object.keys(DB.data)){
+    try{assets[sym]=analyze(sym,catOf(sym),DB.data[sym]);}catch(e){}
+  }
+}
+/* ---------- market open ---------- */
+function tzParts(tz){const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+  const o={};for(const p of f.formatToParts(new Date()))o[p.type]=p.value;
+  return{day:o.weekday,mins:(+o.hour%24)*60+(+o.minute)};}
+function marketBadge(x){
+  if(x.cat==="crypto")return["שוק פתוח 🟢 · חי Coinbase",""];
+  if(x.cat==="tase"){const t=tzParts("Asia/Jerusalem");const open=["Sun","Mon","Tue","Wed","Thu"].includes(t.day)&&t.mins>=600&&t.mins<1045;
+    return open?["שוק פתוח 🟢 · מעוכב ~15 דק׳","delay"]:["שוק סגור · מעוכב","closed"];}
+  if(x.cat==="europe"){const t=tzParts("Europe/Berlin");const open=!["Sat","Sun"].includes(t.day)&&t.mins>=540&&t.mins<1050;
+    return open?["שוק פתוח 🟢",""]:["שוק סגור","closed"];}
+  if(x.cat==="forex"||x.cat==="futures"||x.cat==="commodities"){
+    const d=new Date(),day=d.getUTCDay(),mins=d.getUTCHours()*60+d.getUTCMinutes();
+    const open=!(day===6||(day===0&&mins<1320)||(day===5&&mins>=1320));
+    return open?["שוק פתוח 🟢 · מסחר מורחב",""]:["שוק סגור","closed"];}
+  const t=tzParts("America/New_York");const open=!["Sat","Sun"].includes(t.day)&&t.mins>=570&&t.mins<960;
+  const delayed=x.cat==="otc"||x.cat==="otc_cheap";
+  return open?["שוק פתוח 🟢"+(delayed?" · מעוכב":""),delayed?"delay":""]:["שוק סגור"+(delayed?" · מעוכב":""),"closed"];
+}
+/* ---------- rendering ---------- */
+function spark(cv,x){
+  const a=x.closes.slice(-60),ctx=cv.getContext("2d");
+  const mn=Math.min(...a),mx=Math.max(...a);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle=x.chg>=0?"#137333":"#a50e0e";ctx.lineWidth=2;ctx.beginPath();
+  a.forEach((v,i)=>{const px=i/(a.length-1)*cv.width,py=cv.height-((v-mn)/((mx-mn)||1))*(cv.height-8)-4;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+  ctx.stroke();
+}
+function tradeBox(x){
+  return `<div class="trade">
+    🟢 <b>אזור קנייה</b> ${fmt(x.buy[0])}–${fmt(x.buy[1])}<br>
+    🎯 <b>יעד 1</b> ${fmt(x.t1)} · <b>יעד 2</b> ${fmt(x.t2)}<br>
+    🛑 <b>סטופ לוס</b> ${fmt(x.stop)} · סיכון ${x.riskPct.toFixed(1)}% · יחס סיכון/סיכוי 1:${x.rr.toFixed(2)}
+  </div>`;
+}
+function cardHTML(x){
+  const[bt,bc]=marketBadge(x);
+  return `<div class="card ${x.hot?"hot":""}" data-sym="${esc(x.sym)}">
+    <span class="sym">${esc(x.sym)}</span> <span class="badge ${bc}">${bt}</span>
+    <div class="name">${esc(x.name)} · ${CAT_HE[x.cat]||x.cat}${x.exchange?" · "+esc(x.exchange):""}</div>
+    <div class="price ${x.chg>=0?"up":"dn"}">${fmt(x.p)} ${esc(x.cur)} <small>(${x.chg>=0?"+":""}${x.chg.toFixed(2)}%)</small></div>
+    <canvas width="280" height="56" data-spark="${esc(x.sym)}" style="width:100%;height:56px"></canvas>
+    <div class="small">ציון חוזק <b style="font-size:17px;color:var(--text)">${x.score}/100</b> ${x.hot?"🔥 התראה חמה":""}</div>
+    <div class="scorebar"><i style="width:${x.score}%"></i></div>
+    ${tradeBox(x)}
+    <div class="ind">RSI ${x.ind.RSI.toFixed(0)} · MACD ${fmt(x.ind.MACD,3)} · ADX ${x.ind.ADX.toFixed(0)} · Stoch ${x.ind.Stoch.toFixed(0)} · FVG ${x.ind.FVG?x.ind.FVG.dir:"אין"}<br>
+    EMA20 ${fmt(x.ind.EMA20)} · SMA50 ${fmt(x.ind.SMA50)} · VWAP ${fmt(x.ind.VWAP)}<br>
+    בולינגר ${fmt(x.ind.BBdn)}–${fmt(x.ind.BBup)} · ATR ${fmt(x.ind.ATR)} · נפח ×${x.ind.volRatio.toFixed(1)}</div>
+    <div class="small" style="margin-top:6px"><b>למה:</b> ${esc(x.why.join(" · ")||"אין מגמה חזקה")}<br>
+    מקור: ${x.cat==="crypto"?"Coinbase חי + Yahoo להיסטוריה":"Yahoo Finance, עדכון 5 דק׳"} · נתון מ־${dt(x.time)}</div>
+    <div style="margin-top:8px"><button data-research="${esc(x.sym)}">מחקר מלא</button>
+    <button data-tv="${esc(x.sym)}">גרף TradingView</button></div>
+  </div>`;
+}
+function listForTab(){
+  let list=Object.values(assets);
+  if(tab==="hot")list=list.filter(x=>x.hot);
+  else if(tab!=="all")list=list.filter(x=>x.cat===tab||(DB.universe[tab]||[]).includes(x.sym));
+  list.sort((a,b)=>tab==="otc_cheap"?b.chg-a.chg:b.score-a.score);
+  return list;
+}
+function tableHTML(list){
+  return `<table><thead><tr><th>סמל</th><th>שוק</th><th>מחיר</th><th>שינוי יומי</th><th>ציון</th><th>קנייה</th><th>יעד 1</th><th>יעד 2</th><th>סטופ</th><th>סיכון</th><th>יחס סיכון/סיכוי</th><th>RSI</th><th>ADX</th><th>נפח</th></tr></thead><tbody>${
+    list.map(x=>`<tr data-research="${esc(x.sym)}" style="cursor:pointer"><td><b>${esc(x.sym)}</b>${x.hot?" 🔥":""}</td><td>${CAT_HE[x.cat]||x.cat}</td>
+    <td>${fmt(x.p)} ${esc(x.cur)}</td><td class="${x.chg>=0?"up":"dn"}">${x.chg>=0?"+":""}${x.chg.toFixed(2)}%</td>
+    <td><b>${x.score}</b></td><td>${fmt(x.buy[0])}–${fmt(x.buy[1])}</td><td>${fmt(x.t1)}</td><td>${fmt(x.t2)}</td>
+    <td>${fmt(x.stop)}</td><td>${x.riskPct.toFixed(1)}%</td><td>1:${x.rr.toFixed(2)}</td>
+    <td>${x.ind.RSI.toFixed(0)}</td><td>${x.ind.ADX.toFixed(0)}</td><td>×${x.ind.volRatio.toFixed(1)}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+function render(){
+  const list=listForTab();
+  $("grid").style.display=view==="cards"?"grid":"none";
+  $("tablewrap").style.display=view==="table"?"block":"none";
+  if(view==="cards"){
+    $("grid").innerHTML=list.map(cardHTML).join("")||`<p class="small">אין כרגע נכסים בקטגוריה הזו${tab==="hot"?" עם ציון 70+ או קפיצת OTC של 10%+":""}. זה נתון אמיתי, לא תקלה.</p>`;
+    document.querySelectorAll("canvas[data-spark]").forEach(cv=>{const x=assets[cv.dataset.spark];if(x)spark(cv,x);});
+  }else $("tablewrap").innerHTML=tableHTML(list);
+  const stripSyms=["SPY","QQQ","DIA","BTC-USD","GC=F","EURUSD=X","^TNX","LUMI.TA"];
+  $("strip").innerHTML=stripSyms.filter(s=>assets[s]).map(s=>{const x=assets[s];
+    return `<div class="chip" data-research="${esc(s)}"><div class="s">${esc(s)}</div>
+    <div class="p ${x.chg>=0?"up":"dn"}">${fmt(x.p)}</div>
+    <div class="small ${x.chg>=0?"up":"dn"}">${x.chg>=0?"+":""}${x.chg.toFixed(2)}% · ציון ${x.score}</div></div>`;}).join("");
+  $("fulltable").innerHTML=tableHTML(Object.values(assets).sort((a,b)=>b.score-a.score));
+  renderSignals();
+}
+function renderSignals(){
+  const hot=Object.values(assets).filter(x=>x.hot).sort((a,b)=>b.score-a.score);
+  const newsBySym={};
+  for(const n of DB.news||[])(newsBySym[n.sym]=newsBySym[n.sym]||[]).push(n);
+  if(!hot.length){$("signals").innerHTML="אין כרגע אות מוקדם חזק (ציון 70+ או OTC זולה +10% ביום). הסורק ממשיך לבדוק כל 5 דקות כשהאתר פתוח.";return;}
+  $("signals").innerHTML=hot.map(x=>{
+    const n=(newsBySym[x.sym]||[])[0];
+    return `<div class="newsitem"><b>${esc(x.sym)}</b> · ציון ${x.score}/100 · ${x.chg>=0?"+":""}${x.chg.toFixed(2)}% היום · נפח ×${x.ind.volRatio.toFixed(1)}<br>
+    <span class="small">${esc(x.why.join(" · "))}<br>
+    ${n?`כותרת אחרונה: <a target="_blank" rel="noopener" href="${esc(n.link)}">${esc(n.title)}</a> (${esc(n.source)}, ${dt(n.time)})`:"אין כותרת חדשות אחרונה במקור החינמי."}
+    <br>מה מבטל את הרעיון: ירידה מתחת לסטופ ${fmt(x.stop)} או כותרת שסותרת את המגמה. ציון הוא חוזק מגמה, לא הבטחת עלייה.</span></div>`;
+  }).join("");
+}
+function renderNews(){
+  const tabs=["הכול","M&A","מוסדיים","אנליסטים","דוחות","אינסיידרים"];
+  $("newstabs").innerHTML=tabs.map(t=>`<button data-news="${t}" class="${t===newsFilter?"on":""}">${t}</button>`).join("");
+  let items=DB.news||[];
+  if(newsFilter!=="הכול")items=items.filter(n=>(n.tags||[]).includes(newsFilter));
+  $("news").innerHTML=items.length?items.slice(0,40).map(n=>
+    `<div class="newsitem"><b>${esc(n.sym)}</b>${(n.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<br>
+     <a target="_blank" rel="noopener" href="${esc(n.link)}">${esc(n.title)}</a>
+     <div class="small">${esc(n.source)} · ${dt(n.time)} · דרך Google News</div></div>`).join("")
+    :`<p class="small">אין כותרות בקטגוריה הזו כרגע במקור החינמי. אין נתון — לא ממציאים.</p>`;
+}
+/* ---------- research ---------- */
+const TV_MAP={"^GSPC":"SP:SPX","^IXIC":"NASDAQ:IXIC","^DJI":"DJ:DJI","^VIX":"TVC:VIX","^TNX":"TVC:US10Y","^IRX":"TVC:US03M",
+"^STOXX50E":"TVC:SX5E","^GDAXI":"XETR:DAX","^FTSE":"TVC:UKX","^FCHI":"EURONEXT:PX1",
+"ES=F":"CME_MINI:ES1!","NQ=F":"CME_MINI:NQ1!","YM=F":"CBOT_MINI:YM1!","RTY=F":"CME_MINI:RTY1!",
+"GC=F":"COMEX:GC1!","SI=F":"COMEX:SI1!","CL=F":"NYMEX:CL1!","NG=F":"NYMEX:NG1!","HG=F":"COMEX:HG1!","PL=F":"NYMEX:PL1!",
+"SAP.DE":"XETR:SAP","SIE.DE":"XETR:SIE"};
+function tvSymbol(sym){
+  if(TV_MAP[sym])return TV_MAP[sym];
+  if(sym.endsWith("-USD"))return"COINBASE:"+sym.replace("-","").replace("USD","USD");
+  if(sym.endsWith("=X"))return"FX:"+sym.replace("=X","");
+  if(sym.endsWith(".TA"))return"TASE:"+sym.replace(".TA","");
+  return sym.replace("^","");
+}
+function drawCandles(x){
+  const cv=$("candles");if(!cv)return;
+  const n=Math.min(120,x.closes.length);
+  const o=x.opens.slice(-n),h=x.highs.slice(-n),l=x.lows.slice(-n),c=x.closes.slice(-n);
+  const e20=emaSeries(x.closes,20).slice(-n),s50=x.closes.map((_,i)=>sma(x.closes.slice(0,i+1),50)).slice(-n);
+  const W=cv.width=cv.clientWidth*2,H=cv.height=520,pad=70;
+  const mn=Math.min(...l),mx=Math.max(...h),rg=(mx-mn)||1;
+  const X=i=>pad+i/(n-1)*(W-pad-20),Y=v=>20+(mx-v)/rg*(H-60);
+  const ctx=cv.getContext("2d");ctx.clearRect(0,0,W,H);
+  ctx.font="22px system-ui";ctx.fillStyle="#5f6368";
+  for(let g=0;g<=4;g++){const v=mn+rg*g/4,y=Y(v);ctx.strokeStyle="#e8eaed";ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-10,y);ctx.stroke();ctx.fillText(fmt(v),4,y+7);}
+  const bw=Math.max(3,(W-pad)/n*0.6);
+  for(let i=0;i<n;i++){
+    const up=c[i]>=o[i];ctx.strokeStyle=ctx.fillStyle=up?"#137333":"#a50e0e";
+    ctx.beginPath();ctx.moveTo(X(i),Y(h[i]));ctx.lineTo(X(i),Y(l[i]));ctx.stroke();
+    const y1=Y(Math.max(o[i],c[i])),y2=Y(Math.min(o[i],c[i]));
+    ctx.fillRect(X(i)-bw/2,y1,bw,Math.max(2,y2-y1));
+  }
+  const line=(arr,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();arr.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();ctx.lineWidth=1;};
+  line(e20,"#1a73e8");line(s50,"#b06000");
+  if(x.ind.FVG){ctx.fillStyle=x.ind.FVG.dir==="Bullish"?"rgba(19,115,51,.15)":"rgba(165,14,14,.15)";
+    ctx.fillRect(pad,Y(x.ind.FVG.high),W-pad-20,Math.max(4,Y(x.ind.FVG.low)-Y(x.ind.FVG.high)));}
+  ctx.fillStyle="#1a73e8";ctx.fillText("EMA20",pad+6,34);
+  ctx.fillStyle="#b06000";ctx.fillText("SMA50",pad+110,34);
+  if(x.ind.FVG){ctx.fillStyle="#5f6368";ctx.fillText("FVG "+x.ind.FVG.dir,pad+210,34);}
+}
+function indicatorRows(x){
+  const i=x.ind,p=x.p;
+  const sig=(ok,mid)=>ok?"חיובי":mid?"ניטרלי":"שלילי";
+  const rows=[
+    ["RSI (14)",i.RSI.toFixed(1),sig(i.RSI>50&&i.RSI<72,i.RSI>=40),"מומנטום: מעל 50 קונים שולטים, מעל 72 מתוח ומסוכן לרדוף."],
+    ["MACD",fmt(i.MACD,3)+" / אות "+fmt(i.MACDsig,3),sig(i.MACD>i.MACDsig&&i.MACD>0,i.MACD>i.MACDsig),"מגמה ומומנטום: MACD מעל קו האות ומעל אפס = מגמת עלייה מתחזקת."],
+    ["EMA20",fmt(i.EMA20),sig(p>i.EMA20,false),"ממוצע נע מעריכי 20 יום: מחיר מעליו = מגמה קצרה חיובית."],
+    ["SMA50",fmt(i.SMA50),sig(p>i.SMA50,false),"ממוצע נע פשוט 50 יום: מחיר מעליו = מגמה בינונית חיובית."],
+    ["VWAP (20 יום)",fmt(i.VWAP),sig(p>i.VWAP,false),"מחיר ממוצע משוקלל נפח: מעליו הקונים שילמו בממוצע פחות מהמחיר הנוכחי."],
+    ["Bollinger Bands",fmt(i.BBdn)+" – "+fmt(i.BBup),sig(p>i.BBmid&&p<i.BBup,p>i.BBdn),"רצועות תנודתיות: חצי עליון בלי לפרוץ את הרצועה = חוזק בלי מתיחות קיצונית."],
+    ["Stochastic",i.Stoch.toFixed(1),sig(i.Stoch>50&&i.Stoch<88,i.Stoch>=35),"מיקום המחיר בטווח 14 יום: מעל 50 חוזק, מעל 88 מתוח."],
+    ["ATR (14)",fmt(i.ATR),"ניטרלי","תנודתיות יומית ממוצעת: ממנה נגזרים הסטופ והיעדים. ATR גבוה = סיכון גבוה יותר."],
+    ["Volume / OBV","×"+i.volRatio.toFixed(2)+" מהממוצע",sig(i.volRatio>1.3,i.volRatio>0.8),"נפח חריג מאשר תנועה; נפח חלש בעלייה הוא אזהרה."],
+    ["ADX (14)",i.ADX.toFixed(1),sig(i.ADX>22,i.ADX>16),"חוזק מגמה בלי כיוון: מעל 22 מגמה ממשית, מתחת 16 דשדוש."],
+    ["FVG",i.FVG?i.FVG.dir+" "+fmt(i.FVG.low)+"–"+fmt(i.FVG.high)+" (לפני "+i.FVG.barsAgo+" נרות)":"אין פער קרוב",
+      i.FVG?(i.FVG.dir==="Bullish"?"חיובי":"שלילי"):"ניטרלי","פער ערך הוגן בין נרות: פער שורי פתוח מתחת למחיר הוא אזור תמיכה אפשרי."],
+  ];
+  return rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>
+    <td class="${r[2]==="חיובי"?"up":r[2]==="שלילי"?"dn":""}"><b>${r[2]}</b></td><td class="small">${r[3]}</td></tr>`).join("");
+}
+const FIN_HE={revenue:"הכנסות",net_income:"רווח נקי",gross_profit:"רווח גולמי",operating_income:"רווח תפעולי",
+assets:"סך נכסים",liabilities:"סך התחייבויות",equity:"הון עצמי",cash:"מזומן",long_term_debt:"חוב ארוך טווח",
+eps_diluted:"רווח למניה מדולל",assets_current:"נכסים שוטפים",liabilities_current:"התחייבויות שוטפות"};
+const RATIO_HE={net_margin_pct:"שולי רווח נקי %",gross_margin_pct:"שולי רווח גולמי %",operating_margin_pct:"שולי רווח תפעולי %",
+roe_pct:"תשואה על הון %",liabilities_to_assets_pct:"התחייבויות/נכסים %",current_ratio:"יחס שוטף"};
+function researchHTML(x){
+  const r=(DB.research||{})[x.sym];
+  const fund=r&&r.fundamental_score!=null?r.fundamental_score:null;
+  const news=(DB.news||[]).filter(n=>n.sym===x.sym);
+  const intel=Math.round(x.score*0.6+(fund??x.score)*0.3+Math.min(news.length,4)*2.5);
+  const[bt,bc]=marketBadge(x);
+  let finTable=`<p class="small">אין נתון פיננסי מ־SEC עבור הסמל הזה (לא חברה אמריקאית מדווחת ברשימת המעקב, או שהמקור לא החזיר נתון).</p>`;
+  if(r&&r.financials&&Object.keys(r.financials).length){
+    finTable=`<div class="tablewrap"><table><thead><tr><th>סעיף (SEC EDGAR)</th><th>שנתי אחרון</th><th>תאריך</th><th>רבעון אחרון</th><th>תאריך</th></tr></thead><tbody>${
+      Object.entries(r.financials).map(([k,v])=>`<tr><td>${FIN_HE[k]||k}</td>
+        <td>${v.annual?fmtBig(v.annual.val):"אין נתון"}</td><td>${v.annual?v.annual.end:"—"}</td>
+        <td>${v.quarter?fmtBig(v.quarter.val):"אין נתון"}</td><td>${v.quarter?v.quarter.end:"—"}</td></tr>`).join("")
+    }</tbody></table></div>`;
+  }
+  let ratioTable=`<p class="small">אין נתון יחסים — נדרשים דוחות שנתיים מ־SEC.</p>`;
+  if(r&&r.ratios&&Object.keys(r.ratios).length){
+    ratioTable=`<div class="tablewrap"><table><thead><tr><th>יחס (מחושב מהדוח השנתי)</th><th>ערך</th></tr></thead><tbody>${
+      Object.entries(r.ratios).map(([k,v])=>`<tr><td>${RATIO_HE[k]||k}</td><td>${v}</td></tr>`).join("")
+    }</tbody></table></div>`;
+  }
+  const filings=r&&r.filings&&r.filings.length
+    ?`<div class="tablewrap"><table><thead><tr><th>טופס</th><th>תאריך הגשה</th><th>קישור</th></tr></thead><tbody>${
+      r.filings.map(f=>`<tr><td>${esc(f.form)}</td><td>${esc(f.date)}</td><td><a target="_blank" rel="noopener" href="${esc(f.url)}">SEC</a></td></tr>`).join("")}</tbody></table></div>`
+    :`<p class="small">אין נתון דיווחים מ־SEC לסמל הזה.</p>`;
+  const insider=r&&r.insider&&r.insider.length
+    ?`<div class="tablewrap"><table><thead><tr><th>טופס</th><th>תאריך</th><th>קישור</th></tr></thead><tbody>${
+      r.insider.map(f=>`<tr><td>4 (אינסיידר)</td><td>${esc(f.date)}</td><td><a target="_blank" rel="noopener" href="${esc(f.url)}">SEC</a></td></tr>`).join("")}</tbody></table></div>`
+    :`<p class="small">אין דיווחי אינסיידרים (Form 4) אחרונים ב־SEC, או שאין נתון לסמל הזה.</p>`;
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap">
+    <div><span class="sym" style="font-size:26px">${esc(x.sym)}</span> <span class="badge ${bc}">${bt}</span>
+    <div class="name">${esc(x.name)}${r&&r.company?" · "+esc(r.company):""}${r&&r.sic?" · "+esc(r.sic):""} · ${CAT_HE[x.cat]||x.cat}${x.exchange?" · "+esc(x.exchange):""}</div>
+    <div class="price ${x.chg>=0?"up":"dn"}">${fmt(x.p)} ${esc(x.cur)} <small>(${x.chg>=0?"+":""}${x.chg.toFixed(2)}% היום)</small></div>
+    <div class="small">מקור מחיר: ${x.cat==="crypto"?"Coinbase חי":"Yahoo Finance"} · נתון מ־${dt(x.time)} · טווח 52 שבועות: ${fmt(x.lo52)}–${fmt(x.hi52)}</div></div>
+    <button onclick="document.getElementById('research').style.display='none'">סגור מחקר ✕</button>
+  </div>
+  <div class="scores">
+    <div class="scorebox"><span class="small">ציון טכני (10 אינדיקטורים + FVG)</span><b>${x.score}</b><span class="small">חוזק מגמה, לא הסתברות</span></div>
+    <div class="scorebox"><span class="small">Fundamental Score (SEC)</span><b>${fund??"אין נתון"}</b><span class="small">רווחיות, ROE, מינוף, נזילות</span></div>
+    <div class="scorebox"><span class="small">Stock Intelligence Score</span><b>${intel}</b><span class="small">טכני 60% + פונדמנטלי 30% + חדשות 10%</span></div>
+  </div>
+  <h2>תוכנית מסחר</h2>
+  <div class="tablewrap"><table><thead><tr><th>אזור קנייה</th><th>יעד 1</th><th>יעד 2</th><th>סטופ לוס</th><th>סיכון</th><th>יחס סיכון/סיכוי</th><th>מה מבטל את הרעיון</th></tr></thead>
+  <tbody><tr><td>${fmt(x.buy[0])}–${fmt(x.buy[1])}</td><td>${fmt(x.t1)}</td><td>${fmt(x.t2)}</td><td>${fmt(x.stop)}</td>
+  <td>${x.riskPct.toFixed(1)}%</td><td>1:${x.rr.toFixed(2)}</td>
+  <td class="small">סגירה מתחת לסטופ, נפח שדועך, או חדשות שסותרות. ${esc(x.against.length?"נגד כרגע: "+x.against.join(" · "):"כל האינדיקטורים מסכימים כרגע.")}</td></tr></tbody></table></div>
+  <h2 style="margin-top:18px">גרף נרות — TradingView</h2>
+  <div class="tabs" id="tvtabs">${[["15","15 דק׳"],["60","שעה"],["D","יום"],["W","שבוע"],["M","חודש"]].map(([v,t])=>
+    `<button data-interval="${v}" class="${v===tvInterval?"on":""}">${t}</button>`).join("")}
+    <span class="small">גרף מוטמע של TradingView; נתוני מניות בו יכולים להיות מעוכבים לפי הבורסה.</span></div>
+  <div id="tvchart"></div>
+  <h2>גרף נרות מהנתונים שלנו (120 יום, EMA20 / SMA50 / FVG)</h2>
+  <canvas id="candles"></canvas>
+  <h2 style="margin-top:18px">10 אינדיקטורים + FVG — ערך, אות והסבר</h2>
+  <div class="tablewrap"><table><thead><tr><th>אינדיקטור</th><th>ערך</th><th>אות</th><th>מה זה אומר</th></tr></thead>
+  <tbody>${indicatorRows(x)}</tbody></table></div>
+  <h2 style="margin-top:18px">דוחות כספיים (SEC EDGAR)</h2>${finTable}
+  <h2 style="margin-top:18px">יחסים פיננסיים</h2>${ratioTable}
+  <h2 style="margin-top:18px">דיווחי SEC אחרונים</h2>${filings}
+  <h2 style="margin-top:18px">עסקאות אינסיידרים (Form 4)</h2>${insider}
+  <h2 style="margin-top:18px">מוסדיים, אנליסטים, מתחרים ותחזית</h2>
+  <p class="small">אין נתון חי חינמי ל־Institutional Flow, המלצות אנליסטים, מתחרים ותחזית באתר סטטי בלי מפתח API — לא ממציאים.
+  לאימות: <a target="_blank" rel="noopener" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=13F">SEC 13F</a> ·
+  <a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/${encodeURIComponent(x.sym)}/analysis/">Yahoo Analysis</a> ·
+  <a target="_blank" rel="noopener" href="https://www.google.com/finance/quote/${encodeURIComponent(x.sym)}">Google Finance</a> ·
+  <a target="_blank" rel="noopener" href="https://www.tradingview.com/symbols/${encodeURIComponent(tvSymbol(x.sym).split(":").pop())}/">TradingView</a></p>
+  <h2 style="margin-top:18px">חדשות אחרונות על ${esc(x.sym)}</h2>
+  ${news.length?news.map(n=>`<div class="newsitem"><a target="_blank" rel="noopener" href="${esc(n.link)}">${esc(n.title)}</a>
+    <div class="small">${esc(n.source)} · ${dt(n.time)}${(n.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("")
+    :`<p class="small">אין כותרות אחרונות במקור החינמי. אין נתון.</p>`}`;
+}
+function openResearch(sym){
+  const x=assets[sym];if(!x)return;
+  currentSym=sym;
+  const el=$("research");el.style.display="block";el.innerHTML=researchHTML(x);
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  drawCandles(x);mountTV(sym);
+  el.querySelectorAll("[data-interval]").forEach(b=>b.onclick=()=>{tvInterval=b.dataset.interval;openResearch(sym);});
+}
+function mountTV(sym){
+  const box=$("tvchart");if(!box)return;box.innerHTML="";
+  if(window.TradingView&&TradingView.widget){
+    new TradingView.widget({container_id:"tvchart",symbol:tvSymbol(sym),interval:tvInterval,
+      theme:"light",style:"1",locale:"he",autosize:true,timezone:"Asia/Jerusalem",
+      studies:["RSI@tv-basicstudies","MACD@tv-basicstudies","BB@tv-basicstudies"]});
+  }else box.innerHTML=`<p class="small" style="padding:14px">גרף TradingView לא נטען. <a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSymbol(sym))}">פתח ב־TradingView</a></p>`;
+}
+/* ---------- data loading / refresh ---------- */
+async function loadData(){
+  const r=await fetch("data.json?t="+Date.now());
+  if(!r.ok)throw new Error("data.json "+r.status);
+  DB=await r.json();rebuild();
+  $("symlist").innerHTML=Object.keys(assets).map(s=>`<option value="${esc(s)}">${esc(assets[s].name)}</option>`).join("");
+  $("status").textContent="עודכן "+dt(DB.updated)+" · "+Object.keys(assets).length+" נכסים · מקור: Yahoo + SEC + Google News";
+  render();renderNews();checkAlerts();
+  if(currentSym&&assets[currentSym]&&$("research").style.display!=="none")openResearch(currentSym);
+}
+async function liveCrypto(){
+  const syms=Object.keys(assets).filter(s=>assets[s].cat==="crypto");
+  await Promise.allSettled(syms.map(async sym=>{
+    const r=await fetch("https://api.coinbase.com/v2/prices/"+sym+"/spot");
+    const j=await r.json();const price=+j.data.amount;
+    if(price>0){const x=assets[sym];x.p=price;x.chg=x.prev?(price/x.prev-1)*100:x.chg;x.time=Date.now();}
+  }));
+  render();
+}
+function beep(){
+  if(!beepOn)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<3;i++){const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.15;
+      o.start(ctx.currentTime+i*0.35);o.stop(ctx.currentTime+i*0.35+0.25);}
+    if(navigator.vibrate)navigator.vibrate([200,100,200,100,200]);
+  }catch(e){}
+}
+function checkAlerts(){
+  const today=new Date().toDateString();
+  const hot=Object.values(assets).filter(x=>x.hot&&!seen.has(x.sym+today));
+  if(!hot.length)return;
+  $("banner").style.display="block";
+  $("banner").innerHTML="🔥 התראות חמות חדשות: "+hot.map(x=>esc(x.sym)+" (ציון "+x.score+")").join(", ")+
+    ` <button onclick="document.getElementById('banner').style.display='none'">סגור</button>`;
+  hot.forEach(x=>seen.add(x.sym+today));
+  localStorage.setItem("seenHot",JSON.stringify([...seen]));
+  beep();
+  if(window.Notification&&Notification.permission==="granted")
+    new Notification("סורק שווקים",{body:hot.map(x=>x.sym+" ציון "+x.score).join(", ")});
+}
+/* ---------- search ---------- */
+async function searchSymbol(raw){
+  let sym=raw.trim().toUpperCase();if(!sym)return;
+  if(["BTC","ETH","SOL","XRP","DOGE","ADA"].includes(sym))sym+="-USD";
+  if(assets[sym]){openResearch(sym);return;}
+  $("status").textContent="מחפש את "+sym+"…";
+  // Try Stooq daily history (free, no key) for US symbols.
+  try{
+    const r=await fetch("https://stooq.com/q/d/l/?s="+encodeURIComponent(sym.toLowerCase())+".us&i=d");
+    const text=await r.text();
+    const lines=text.trim().split("\n").slice(1).filter(Boolean).slice(-250);
+    if(lines.length>60){
+      const o=[],h=[],l=[],c=[],v=[],t=[];
+      for(const line of lines){const p=line.split(",");t.push(Date.parse(p[0])/1000);o.push(+p[1]);h.push(+p[2]);l.push(+p[3]);c.push(+p[4]);v.push(+p[5]||0);}
+      DB.data[sym]={price:c.at(-1),prev:c.at(-2),time:Date.now(),cur:"USD",name:sym+" (Stooq)",exchange:"US",t,o,h,l,c,v};
+      assets[sym]=analyze(sym,"stocks",DB.data[sym]);
+      $("status").textContent="נמצא ב־Stooq: "+sym;
+      openResearch(sym);return;
+    }
+  }catch(e){}
+  $("status").textContent="לא נמצא נתון חינמי ל־"+sym+" — פותח גרף TradingView לאימות, בלי להמציא מספרים.";
+  DB.data[sym]={price:0,prev:0,time:0,cur:"",name:sym,exchange:"",t:[],o:[],h:[1],l:[1],c:[1,1,1],v:[0,0,0]};
+  assets[sym]=analyze(sym,"stocks",DB.data[sym]);
+  openResearch(sym);
+}
+/* ---------- export ---------- */
+function exportCSV(){
+  const rows=[["סמל","שם","שוק","מחיר","מטבע","שינוי יומי %","ציון","קנייה מ","קנייה עד","יעד1","יעד2","סטופ","סיכון %","יחס סיכון/סיכוי","RSI","MACD","EMA20","SMA50","VWAP","בולינגר תחתון","בולינגר עליון","Stochastic","ATR","נפח יחסי","ADX","FVG","זמן נתון"]];
+  for(const x of Object.values(assets).sort((a,b)=>b.score-a.score)){
+    rows.push([x.sym,x.name,CAT_HE[x.cat]||x.cat,x.p,x.cur,x.chg.toFixed(2),x.score,x.buy[0],x.buy[1],x.t1,x.t2,x.stop,
+      x.riskPct.toFixed(2),x.rr.toFixed(2),x.ind.RSI.toFixed(1),x.ind.MACD,x.ind.EMA20,x.ind.SMA50,x.ind.VWAP,
+      x.ind.BBdn,x.ind.BBup,x.ind.Stoch.toFixed(1),x.ind.ATR,x.ind.volRatio.toFixed(2),x.ind.ADX.toFixed(1),
+      x.ind.FVG?x.ind.FVG.dir:"",new Date(x.time).toISOString()]);
+  }
+  const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="market-scanner.csv";a.click();URL.revokeObjectURL(a.href);
+}
+/* ---------- wiring ---------- */
+function buildTabs(){
+  const tabs=[["hot","התראות חמות 🔥"],["all","הכול"],...Object.keys(CAT_HE).map(k=>[k,CAT_HE[k]])];
+  $("tabs").innerHTML=tabs.map(([k,t])=>`<button data-tab="${k}" class="${k===tab?"on":""}">${t}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const tabBtn=e.target.closest("[data-tab]");
+  if(tabBtn){tab=tabBtn.dataset.tab;buildTabs();render();return;}
+  const newsBtn=e.target.closest("[data-news]");
+  if(newsBtn){newsFilter=newsBtn.dataset.news;renderNews();return;}
+  const tvBtn=e.target.closest("[data-tv]");
+  if(tvBtn){openResearch(tvBtn.dataset.tv);return;}
+  const res=e.target.closest("[data-research]");
+  if(res&&!e.target.closest("a"))openResearch(res.dataset.research);
+});
+$("viewCards").onclick=()=>{view="cards";$("viewCards").classList.add("on");$("viewTable").classList.remove("on");render();};
+$("viewTable").onclick=()=>{view="table";$("viewTable").classList.add("on");$("viewCards").classList.remove("on");render();};
+$("scanBtn").onclick=()=>loadData().catch(err=>$("status").textContent="שגיאת טעינה: "+err.message);
+$("searchBtn").onclick=()=>searchSymbol($("search").value);
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchSymbol($("search").value);});
+$("exportBtn").onclick=exportCSV;
+$("beepBtn").onclick=()=>{
+  beepOn=!beepOn;
+  $("beepBtn").textContent=beepOn?"צפצוף ורטט פעילים ✓":"הפעל צפצוף ורטט";
+  $("beepBtn").classList.toggle("on",beepOn);
+  if(beepOn){beep();if(window.Notification)Notification.requestPermission();}
+};
+buildTabs();
+loadData().catch(err=>$("status").textContent="שגיאת טעינה: "+err.message+" — נסה לרענן.");
+setInterval(()=>{ // countdown to next 5-minute update
+  const now=new Date(),next=new Date(now);
+  next.setMinutes(Math.floor(now.getMinutes()/5)*5+5,0,0);
+  const sec=Math.max(0,Math.round((next-now)/1000));
+  $("countdown").textContent="עדכון הבא בעוד "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+
+    " דקות · סריקה מלאה כל 5 דקות כשהאתר פתוח · קריפטו חי כל 10 שניות";
+},1000);
+setInterval(()=>{if(!document.hidden)loadData().catch(()=>{});},5*60*1000);
+setInterval(()=>{if(!document.hidden&&DB)liveCrypto().catch(()=>{});},10000);
+</script>
+</body>
+</html>
